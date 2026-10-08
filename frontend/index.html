@@ -5,18 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#14213D" />
-    <title>TecMatch | Engenheiros e técnicos verificados em Curitiba</title>
+    <title>TecMatch | Engenharia, laudos com ART e profissionais técnicos</title>
     <meta
       name="description"
-      content="Receba propostas de engenheiros e técnicos com registro conferido (Crea ou CRT) em Curitiba e no Paraná — ou deixe a TecMatch cuidar da equipe."
+      content="Empresa de engenharia: estudos, laudos e projetos com ART para indústrias e agroindústrias no PR, SC, RS, SP e MS, e marketplace de engenheiros e técnicos."
     />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TecMatch" />
-    <meta property="og:title" content="TecMatch | Engenheiros e técnicos verificados em Curitiba" />
+    <meta property="og:title" content="TecMatch | Engenharia, laudos com ART e profissionais técnicos" />
     <meta
       property="og:description"
-      content="Receba propostas de engenheiros e técnicos com registro conferido (Crea ou CRT) em Curitiba e no Paraná — ou deixe a TecMatch cuidar da equipe."
+      content="Empresa de engenharia: estudos, laudos e projetos com ART para indústrias e agroindústrias no PR, SC, RS, SP e MS, e marketplace de engenheiros e técnicos."
     />
     <meta property="og:image" content="https://www.tecmatch.com.br/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -24,10 +24,10 @@
     <meta property="og:locale" content="pt_BR" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TecMatch | Engenheiros e técnicos verificados em Curitiba" />
+    <meta name="twitter:title" content="TecMatch | Engenharia, laudos com ART e profissionais técnicos" />
     <meta
       name="twitter:description"
-      content="Receba propostas de engenheiros e técnicos com registro conferido (Crea ou CRT) em Curitiba e no Paraná — ou deixe a TecMatch cuidar da equipe."
+      content="Empresa de engenharia: estudos, laudos e projetos com ART para indústrias e agroindústrias no PR, SC, RS, SP e MS, e marketplace de engenheiros e técnicos."
     />
     <meta name="twitter:image" content="https://www.tecmatch.com.br/og-image.png" />
 
@@ -41,18 +41,20 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://www.tecmatch.com.br/#organization",
         "name": "TecMatch",
         "legalName": "TecMatch Serviços de Engenharia Ltda",
         "taxID": "69.396.373/0001-20",
-        "sameAs": ["https://www.linkedin.com/company/tecmatch-br"],
         "url": "https://www.tecmatch.com.br/",
         "logo": "https://www.tecmatch.com.br/logo-512.png",
-        "description": "Marketplace que conecta empresas e pessoas a engenheiros e técnicos com registro profissional conferido (Crea ou CRT), em Curitiba e no Paraná. Também oferece o TecMatch Gerenciado, serviço em que a TecMatch contrata e acompanha diretamente o profissional para o projeto.",
-        "telephone": "+55 41 99989-2104",
+        "image": "https://www.tecmatch.com.br/og-image.png",
+        "sameAs": ["https://www.linkedin.com/company/tecmatch-br"],
+        "description": "Empresa de engenharia de Curitiba/PR que elabora estudos, laudos e projetos com ART para indústrias e agroindústrias, com destaque para segurança em unidades de grãos (atmosfera explosiva por poeira combustível, NR-12, NR-33 e NR-35). Também mantém um marketplace que conecta empresas a engenheiros e técnicos com registro profissional conferido.",
+        "telephone": "+55-41-99989-2104",
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+55 41 99989-2104",
+          "telephone": "+55-41-99989-2104",
           "contactType": "customer service",
           "availableLanguage": "Portuguese",
           "areaServed": "BR"
@@ -63,9 +65,30 @@
           "addressRegion": "PR",
           "addressCountry": "BR"
         },
-        "areaServed": {
-          "@type": "State",
-          "name": "Paraná"
+        "areaServed": [
+          { "@type": "State", "name": "Paraná" },
+          { "@type": "State", "name": "Santa Catarina" },
+          { "@type": "State", "name": "Rio Grande do Sul" },
+          { "@type": "State", "name": "São Paulo" },
+          { "@type": "State", "name": "Mato Grosso do Sul" }
+        ],
+        "knowsAbout": [
+          "Engenharia de segurança do trabalho",
+          "Classificação de áreas com atmosfera explosiva",
+          "Poeira combustível",
+          "NR-12",
+          "NR-33",
+          "NR-35",
+          "Unidades de beneficiamento e armazenamento de grãos"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços de engenharia",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Estudo de classificação de áreas com poeira combustível", "url": "https://www.tecmatch.com.br/servicos/classificacao-de-areas-poeira-combustivel" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Apreciação de riscos e adequação à NR-12", "url": "https://www.tecmatch.com.br/servicos/adequacao-nr-12-maquinas-graos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Projetos de acesso, ancoragem e resgate (NR-33 e NR-35)", "url": "https://www.tecmatch.com.br/servicos/espacos-confinados-altura-silos" } }
+          ]
         }
       }
     </script>

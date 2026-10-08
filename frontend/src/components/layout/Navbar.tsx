@@ -6,6 +6,7 @@ import { Button } from '../ui/Button';
 const PUBLIC_LINKS = [
   { to: '/buscar', label: 'Buscar profissionais' },
   { to: '/servico-gerenciado', label: 'TecMatch Gerenciado' },
+  { to: '/agroindustria', label: 'Agroindústria' },
   { to: '/blog', label: 'Guias' },
   { to: '/diagnostico-seguranca-silos', label: 'Diagnóstico grátis' },
 ];
@@ -28,7 +29,7 @@ export function Navbar() {
           <Logo />
         </Link>
         <nav className="flex items-center gap-4 md:gap-6">
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             {PUBLIC_LINKS.map((item) => (
               <Link key={item.to} to={item.to} className={LINK}>
                 {item.label}
@@ -65,7 +66,7 @@ export function Navbar() {
       {/* No celular os links públicos ficam numa segunda linha, pra não estourar a largura. */}
       <nav
         aria-label="Seções do site"
-        className="flex gap-5 overflow-x-auto border-t border-ink/10 px-6 py-2.5 md:hidden"
+        className="flex gap-5 overflow-x-auto border-t border-ink/10 px-6 py-2.5 lg:hidden"
       >
         {PUBLIC_LINKS.map((item) => (
           <Link key={item.to} to={item.to} className={LINK}>

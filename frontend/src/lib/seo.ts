@@ -5,9 +5,9 @@ import { SITE_URL } from '@/content/site';
 export function formatTitle(title: string) {
   if (title.includes('TecMatch')) return title;
   // O Google corta títulos longos (perto de 60 caracteres): se o sufixo da marca
-  // fizesse o título passar de 65, ele é omitido.
+  // fizesse o título passar de 60, ele é omitido.
   const withBrand = `${title} | TecMatch`;
-  return withBrand.length <= 65 ? withBrand : title;
+  return withBrand.length <= 60 ? withBrand : title;
 }
 
 export function canonicalUrl(path: string) {

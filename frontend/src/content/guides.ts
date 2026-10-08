@@ -15,11 +15,13 @@ export interface GuideSection {
 export interface Guide {
   slug: string;
   title: string;
+  metaTitle?: string; // versão curta (até ~60 caracteres) para a aba e o Google; se faltar, usa o título
   description: string;
   publishedAt: string; // AAAA-MM-DD
   updatedAt: string; // AAAA-MM-DD — atualize quando revisar o texto
   category: string;
   sector?: 'agro'; // guias do setor agroindustrial ganham destaque no site
+  service?: string; // slug da página de serviço relacionada (/servicos/...) ou 'agro' para o hub
   sections: GuideSection[];
   sources?: string[];
   cta: { text: string; label: string; to: string };
@@ -36,6 +38,7 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-10-01',
     category: 'Agroindústria',
     sector: 'agro',
+    service: 'agro',
     sections: [
       {
         heading: 'Por que as unidades de grãos concentram riscos graves',
@@ -109,12 +112,14 @@ export const GUIDES: Guide[] = [
   {
     slug: 'atmosfera-explosiva-poeira-combustivel-graos',
     title: 'Atmosfera explosiva por poeira combustível em unidades de grãos',
+    metaTitle: 'Atmosfera explosiva por poeira combustível em silos',
     description:
-      'Entenda como a poeira de grãos vira risco de explosão, o que é a classificação de áreas (zonas 20, 21 e 22) e o que a fiscalização orienta sobre limpeza e controle.',
+      'Como a poeira de grãos vira risco de explosão, o que é a classificação de áreas (zonas 20, 21 e 22) e o que a fiscalização orienta sobre limpeza e controle.',
     publishedAt: '2026-10-01',
     updatedAt: '2026-10-01',
     category: 'Agroindústria',
     sector: 'agro',
+    service: 'classificacao-de-areas-poeira-combustivel',
     sections: [
       {
         heading: 'Como a poeira de grãos pode explodir',
@@ -218,12 +223,14 @@ export const GUIDES: Guide[] = [
   {
     slug: 'nr-12-elevadores-transportadores-rosca-varredora',
     title: 'NR-12 em unidades de grãos: elevadores, correias e rosca varredora',
+    metaTitle: 'NR-12 em unidades de grãos: elevadores e rosca varredora',
     description:
       'O que a SRTE-PR orienta sobre sensores em elevadores de canecas e transportadores, proteção de partes móveis e o risco da rosca varredora em silos.',
     publishedAt: '2026-10-01',
     updatedAt: '2026-10-01',
     category: 'Agroindústria',
     sector: 'agro',
+    service: 'adequacao-nr-12-maquinas-graos',
     sections: [
       {
         heading: 'Máquinas de grãos pedem mais do que a NR-12 básica',
@@ -313,6 +320,7 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-10-01',
     category: 'Agroindústria',
     sector: 'agro',
+    service: 'espacos-confinados-altura-silos',
     sections: [
       {
         heading: 'O risco: engolfamento e soterramento',
@@ -411,12 +419,14 @@ export const GUIDES: Guide[] = [
   {
     slug: 'nr-35-trabalho-em-altura-silos-torres-moegas',
     title: 'NR-35 em silos, torres e moegas: trabalho em altura na armazenagem',
+    metaTitle: 'NR-35 em silos, torres e moegas: trabalho em altura',
     description:
       'O que a NR-35 exige nas atividades em altura das unidades de grãos: análise de risco, capacitação, ancoragem permanente, monotrilho em silos e resgate.',
     publishedAt: '2026-10-01',
     updatedAt: '2026-10-01',
     category: 'Agroindústria',
     sector: 'agro',
+    service: 'espacos-confinados-altura-silos',
     sections: [
       {
         heading: 'Quando a NR-35 se aplica',
@@ -497,6 +507,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'como-contratar-engenheiro-ou-tecnico-checklist',
     title: 'Como contratar um engenheiro ou técnico: checklist antes de fechar',
+    metaTitle: 'Como contratar engenheiro ou técnico: checklist',
     description:
       'Passo a passo para contratar serviços técnicos e de engenharia com segurança: registro, ART ou TRT, escopo, contrato, prazos e forma de pagamento.',
     publishedAt: '2026-09-30',
@@ -570,6 +581,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'como-verificar-registro-crea-crt',
     title: 'Como verificar o registro de um engenheiro ou técnico (Crea e CRT)',
+    metaTitle: 'Como verificar o registro de engenheiro ou técnico',
     description:
       'Engenheiros se registram no Crea e técnicos industriais no CRT. Veja como consultar o registro de um profissional e o que observar antes de fechar o serviço.',
     publishedAt: '2026-09-30',
@@ -644,6 +656,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'art-e-trt-responsabilidade-tecnica',
     title: 'ART e TRT: o documento que você deve exigir antes de contratar',
+    metaTitle: 'ART e TRT: o que exigir antes de contratar',
     description:
       'Saiba o que são a ART e a TRT, qual profissional emite cada uma e por que exigir esse documento protege quem contrata serviços de engenharia e técnicos.',
     publishedAt: '2026-09-30',

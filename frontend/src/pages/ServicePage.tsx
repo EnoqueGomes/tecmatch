@@ -1,0 +1,164 @@
+import { Link, useParams } from 'react-router-dom';
+import { Button } from '@/components/ui/Button';
+import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
+import { findGuide } from '@/content/guides';
+import { findService } from '@/content/services';
+import { COMPANY, REGIONS_TEXT } from '@/content/site';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { NotFound } from './NotFound';
+
+export function ServicePage() {
+  const { slug } = useParams<{ slug: string }>();
+  const service = slug ? findService(slug) : undefined;
+
+  useDocumentMeta({
+    title: service?.title ?? 'Serviço não encontrado',
+    description: service?.description,
+    noindex: !service,
+  });
+
+  if (!service) return <NotFound />;
+
+  const guides = service.relatedGuides.map(findGuide).filter((guide) => guide !== undefined);
+  const whatsappText = `Olá! Tenho interesse em ${service.whatsappTopic} para a minha unidade. Podem me ajudar?`;
+  const whatsappHref = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(whatsappText)}`;
+
+  return (
+    <article className="mx-auto max-w-3xl px-6 py-16">
+      <nav aria-label="Você está em" className="text-sm text-ink/50">
+        <Link to="/" className="hover:text-ink">
+          Início
+        </Link>
+        {' › '}
+        <Link to="/agroindustria" className="hover:text-ink">
+          Agroindústria
+        </Link>
+      </nav>
+      <p className="mt-6 font-mono text-xs uppercase tracking-wide text-ink/40">Serviço · Agroindústria</p>
+      <h1 className="mt-2 font-display text-4xl font-semibold leading-tight text-ink">{service.heading}</h1>
+      {service.intro.map((paragraph) => (
+        <p key={paragraph} className="mt-4 text-lg leading-relaxed text-ink/70">
+          {paragraph}
+        </p>
+      ))}
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link to={`/orcamento?servico=${service.slug}`}>
+          <Button>Solicitar orçamento</Button>
+        </Link>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <Button variant="secondary">Falar no WhatsApp</Button>
+        </a>
+      </div>
+
+      <section className="mt-12">
+        <h2 className="font-display text-2xl font-semibold text-ink">Quando contratar</h2>
+        <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-ink/80">
+          {service.whenNeeded.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold text-ink">{service.includesHeading}</h2>
+        <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-ink/80">
+          {service.includes.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold text-ink">Como a TecMatch ajuda</h2>
+        <ol className="mt-4 flex flex-col gap-4">
+          {[
+            [
+              'Você conta o que precisa',
+              'Peça um orçamento ou comece pelo autodiagnóstico gratuito, que mostra os pontos críticos da unidade.',
+            ],
+            [
+              'A TecMatch define escopo e proposta',
+              'Entendemos a unidade (por conversa e, quando necessário, visita técnica) e retornamos com escopo, prazo e valor.',
+            ],
+            [
+              'Execução com responsabilidade técnica',
+              'O trabalho é elaborado por engenheiro habilitado e entregue com ART. Quando o escopo exige outra especialidade, a TecMatch envolve profissionais da rede, com registro conferido.',
+            ],
+          ].map(([title, text], index) => (
+            <li key={title} className="flex gap-4">
+              <span className="font-mono text-sm text-ink/40">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-ink">{title}</h3>
+                <p className="mt-1 text-ink/70">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 rounded border-2 border-ink/10 bg-white p-4 text-sm text-ink/70">
+          <strong className="text-ink">Quem assina:</strong> {COMPANY.legalName}
+          {COMPANY.cnpj && ` (CNPJ ${COMPANY.cnpj})`}
+          {COMPANY.crea && `, ${COMPANY.crea}`}. Os documentos são elaborados por engenheiro habilitado e acompanhados de
+          ART, que registra no Crea quem responde tecnicamente pelo trabalho. O resultado de um autodiagnóstico online não
+          substitui estudo ou laudo.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold text-ink">Onde atendemos</h2>
+        <p className="mt-3 leading-relaxed text-ink/80">
+          A sede é em {COMPANY.city}/{COMPANY.state} e atendemos unidades em {REGIONS_TEXT}. Para outros estados, fale
+          com a equipe.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-2xl font-semibold text-ink">Perguntas frequentes</h2>
+        <div className="mt-5 flex flex-col gap-6">
+          {service.faq.map((item) => (
+            <div key={item.question}>
+              <h3 className="font-display text-lg font-semibold text-ink">{item.question}</h3>
+              <p className="mt-1 leading-relaxed text-ink/70">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-lg font-semibold text-ink">Base normativa</h2>
+        <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink/70">
+          {service.sources.map((source) => (
+            <li key={source}>{source}</li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-10 rounded border-2 border-signal/40 bg-signal/5 p-6">
+        <p className="text-ink">Quer saber em que pé está a sua unidade antes de contratar? Faça o autodiagnóstico gratuito.</p>
+        <Link to="/diagnostico-seguranca-silos" className="mt-4 inline-block">
+          <Button>Fazer o autodiagnóstico gratuito</Button>
+        </Link>
+      </div>
+
+      <LinkedInCallout className="mt-6" />
+
+      <aside className="mt-14">
+        <h2 className="font-display text-xl font-semibold text-ink">Guias relacionados</h2>
+        <ul className="mt-4 flex flex-col gap-3">
+          {guides.map((guide) => (
+            <li key={guide.slug}>
+              <Link to={`/blog/${guide.slug}`} className="text-blueprint hover:underline">
+                {guide.title}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link to="/agroindustria" className="text-blueprint hover:underline">
+              Todas as soluções para agroindústria
+            </Link>
+          </li>
+        </ul>
+      </aside>
+    </article>
+  );
+}

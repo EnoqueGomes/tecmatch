@@ -2,9 +2,9 @@ import { COMPANY } from '@/content/site';
 import { META } from '@/content/meta';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
-// Atualizada em 01/10/2026. Se o atendimento do site passar a usar IA
+// Atualizada em 08/10/2026. Se o atendimento do site passar a usar IA
 // (ANTHROPIC_API_KEY no Render), revise a seção "Atendimento pelo site".
-const UPDATED = '1º de outubro de 2026';
+const UPDATED = '8 de outubro de 2026';
 
 const SECTIONS: { heading: string; paragraphs?: string[]; list?: string[] }[] = [
   {
@@ -19,7 +19,7 @@ const SECTIONS: { heading: string; paragraphs?: string[]; list?: string[] }[] = 
       'Cadastro: nome, e-mail, senha (guardada de forma criptografada, nunca em texto aberto) e, quando informados, telefone, cidade e estado.',
       'Profissionais: áreas de atuação, descrição do perfil, valor por hora e número do registro profissional (Crea ou CRT), usado para a verificação.',
       'Uso da plataforma: pedidos de serviço, propostas, mensagens trocadas entre cliente e profissional e avaliações.',
-      'Formulário do TecMatch Gerenciado: nome da empresa, nome do contato, e-mail, telefone e descrição do que a empresa precisa.',
+      'Formulários do TecMatch Gerenciado e de pedido de orçamento: nome da empresa, nome do contato, e-mail, telefone, serviço de interesse e descrição do que a empresa precisa.',
       'Autodiagnóstico de segurança para unidades de grãos: nome, cargo (opcional), empresa, e-mail, telefone, cidade, tipo de unidade e as respostas ao questionário, com o resultado calculado.',
       'Dados técnicos de acesso, como endereço IP e data e hora, registrados pelos servidores que hospedam o site.',
     ],

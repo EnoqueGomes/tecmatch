@@ -24,7 +24,7 @@ export function Admin() {
           Verificações
         </TabButton>
         <TabButton active={tab === 'contatos'} onClick={() => setTab('contatos')}>
-          Contatos (Gerenciado)
+          Contatos e orçamentos
         </TabButton>
         <TabButton active={tab === 'diagnosticos'} onClick={() => setTab('diagnosticos')}>
           Diagnósticos (grãos)

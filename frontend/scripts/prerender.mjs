@@ -75,16 +75,19 @@ const main = pages.filter((page) => page.inSitemap && !page.path.startsWith('/bl
 const guides = pages.filter((page) => page.path.startsWith('/blog/'));
 const llms = `# TecMatch
 
-> Marketplace que conecta empresas e pessoas a engenheiros e técnicos com registro profissional conferido (Crea ou CRT), em Curitiba e no Paraná, Brasil.
+> Empresa de engenharia de Curitiba/PR (${COMPANY.legalName}, CNPJ ${COMPANY.cnpj}) que elabora estudos, laudos e projetos com ART para indústrias e agroindústrias no Paraná, Santa Catarina, Rio Grande do Sul, São Paulo e Mato Grosso do Sul, e que mantém um marketplace de engenheiros e técnicos com registro profissional conferido (Crea ou CRT). Destaque: segurança em unidades de grãos (atmosfera explosiva por poeira combustível, NR-12, NR-33 e NR-35).
 
-A TecMatch (${COMPANY.legalName}) atua em duas frentes:
+A TecMatch atua em três frentes:
 
-1. Marketplace: o cliente publica gratuitamente um pedido de serviço, recebe propostas de profissionais e escolhe com quem fechar. Áreas: elétrica, hidráulica, construção civil, mecânica, refrigeração e climatização, automação industrial, TI e redes, topografia, segurança do trabalho, projetos estruturais e manutenção industrial.
-2. TecMatch Gerenciado: a empresa contrata a TecMatch diretamente, e a TecMatch seleciona e acompanha o profissional técnico certo para o projeto, do início à entrega, com um único ponto de contato.
+1. Engenharia própria: estudos, laudos e projetos elaborados por engenheiro habilitado e entregues com ART (Anotação de Responsabilidade Técnica). Serviços em destaque: estudo de classificação de áreas com poeira combustível (zonas 20, 21 e 22), apreciação de riscos e adequação à NR-12 de elevadores, transportadores e roscas, e projetos de acesso, ancoragem e resgate em silos e moegas (NR-33 e NR-35). Orçamento sob consulta, sem tabela de preços.
+2. Marketplace: o cliente publica gratuitamente um pedido de serviço, recebe propostas de profissionais e escolhe com quem fechar. Áreas: elétrica, hidráulica, construção civil, mecânica, refrigeração e climatização, automação industrial, TI e redes, topografia, segurança do trabalho, projetos estruturais e manutenção industrial.
+3. TecMatch Gerenciado: a empresa contrata a TecMatch diretamente, e a TecMatch assume o projeto do início à entrega, com equipe própria e, quando preciso, profissionais selecionados da rede, com um único ponto de contato.
+
+Autodiagnóstico gratuito: ${SITE_URL}/diagnostico-seguranca-silos (20 perguntas sobre poeira combustível, NR-12, NR-33, NR-35 e gestão; é triagem, não substitui laudo).
 
 Verificação: cada profissional informa o número do registro no conselho da sua profissão (Crea, para engenheiros; CRT, para técnicos industriais). A equipe da TecMatch confere o número na consulta pública do conselho antes de liberar o selo de verificado. Perfis sem selo ainda não tiveram o registro conferido.
 
-## Páginas principais
+## Páginas principais (inclui serviços para o setor agroindustrial)
 
 ${main.map(line).join('\n')}
 
@@ -94,7 +97,7 @@ ${guides.map(line).join('\n')}
 
 ## Contato
 
-WhatsApp: ${COMPANY.whatsappDisplay} (https://wa.me/${COMPANY.whatsapp}). Empresas interessadas no TecMatch Gerenciado também podem usar o formulário em ${SITE_URL}/servico-gerenciado#contato.
+WhatsApp: ${COMPANY.whatsappDisplay} (https://wa.me/${COMPANY.whatsapp}). Pedidos de orçamento: ${SITE_URL}/orcamento. LinkedIn: ${COMPANY.linkedin}.
 `;
 fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
 

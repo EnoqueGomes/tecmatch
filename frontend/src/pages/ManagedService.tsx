@@ -55,7 +55,8 @@ export function ManagedService() {
       <p className="mt-5 max-w-2xl text-lg text-ink/70">
         Para empresas que preferem ter um único ponto de contato, em vez de comparar propostas por conta
         própria, a TecMatch oferece um serviço gerenciado: sua empresa contrata a TecMatch, e a TecMatch
-        seleciona, contrata e acompanha o profissional técnico certo para o projeto.
+        cuida do projeto técnico, com equipe própria de engenharia e, quando preciso, profissionais
+        selecionados da rede.
       </p>
 
       <section className="mt-14">
@@ -67,9 +68,9 @@ export function ManagedService() {
               description: 'Preencha o formulário no final desta página com o que sua empresa precisa.',
             },
             {
-              title: 'A TecMatch seleciona o profissional',
+              title: 'A TecMatch define quem executa',
               description:
-                'Nossa equipe analisa a necessidade e escolhe um profissional com registro profissional conferido (Crea ou CRT) dentro da rede.',
+                'Nossa equipe analisa a necessidade e executa com engenheiros da TecMatch ou escolhe profissionais com registro conferido (Crea ou CRT) dentro da rede.',
             },
             {
               title: 'Acompanhamento até a entrega',

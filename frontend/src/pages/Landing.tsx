@@ -1,8 +1,7 @@
 import {
   ArrowRight,
-  ArrowUpFromLine,
   BadgeCheck,
-  CheckCircle2,
+  ClipboardCheck,
   Cog,
   FileText,
   Flame,
@@ -19,6 +18,7 @@ import { CATEGORIES } from '@/content/categories';
 import { HOME_FAQ } from '@/content/faq';
 import { GUIDES } from '@/content/guides';
 import { META } from '@/content/meta';
+import { SERVICES } from '@/content/services';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const STEPS = [
@@ -37,35 +37,25 @@ const STEPS = [
 ];
 
 const TRUST = [
-  { icon: ShieldCheck, text: 'Registro profissional conferido pela nossa equipe' },
-  { icon: CheckCircle2, text: 'Publicar um pedido é gratuito' },
-  { icon: MapPin, text: 'Curitiba e todo o Paraná' },
+  { icon: FileText, text: 'Estudos, laudos e projetos com ART' },
+  { icon: ShieldCheck, text: 'Profissionais da rede com registro conferido (Crea ou CRT)' },
+  { icon: MapPin, text: 'Atendimento no PR, SC, RS, SP e MS' },
 ];
 
-const AGRO_TOPICS = [
+const SERVICE_ICONS = [Flame, Cog, Warehouse];
+
+const AGRO_CARDS = [
+  ...SERVICES.map((service, index) => ({
+    to: `/servicos/${service.slug}`,
+    icon: SERVICE_ICONS[index] ?? Warehouse,
+    title: service.title,
+    description: service.description,
+  })),
   {
-    slug: 'atmosfera-explosiva-poeira-combustivel-graos',
-    icon: Flame,
-    title: 'Poeira combustível',
-    description: 'Classificação de áreas (zonas 20, 21 e 22), limpeza e controle de ignição.',
-  },
-  {
-    slug: 'nr-12-elevadores-transportadores-rosca-varredora',
-    icon: Cog,
-    title: 'NR-12 em máquinas de grãos',
-    description: 'Sensores em elevadores, proteção de partes móveis e rosca varredora.',
-  },
-  {
-    slug: 'nr-33-silos-moegas-engolfamento-soterramento',
-    icon: Warehouse,
-    title: 'NR-33: silos e moegas',
-    description: 'Engolfamento, soterramento, PET e plano de resgate.',
-  },
-  {
-    slug: 'nr-35-trabalho-em-altura-silos-torres-moegas',
-    icon: ArrowUpFromLine,
-    title: 'NR-35: trabalho em altura',
-    description: 'Ancoragem permanente, monotrilho e resgate.',
+    to: '/diagnostico-seguranca-silos',
+    icon: ClipboardCheck,
+    title: 'Autodiagnóstico gratuito',
+    description: '20 perguntas, 5 minutos: veja o nível de adequação da sua unidade e os pontos críticos.',
   },
 ];
 
@@ -85,23 +75,30 @@ export function Landing() {
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
             <h1 className="font-display text-4xl font-semibold leading-tight text-ink md:text-5xl">
-              O profissional técnico certo para o seu projeto, sem depender de indicação.
+              Engenharia com ART e profissionais técnicos verificados.
             </h1>
-            <p className="mt-5 max-w-md text-lg text-ink/70">
-              Publique o serviço que você precisa e receba propostas de engenheiros e técnicos com registro
-              profissional conferido, em Curitiba e em todo o Paraná.
+            <p className="mt-5 max-w-lg text-lg text-ink/70">
+              A TecMatch elabora estudos, laudos e projetos de engenharia para indústrias e agroindústrias. Precisa de um
+              profissional avulso? Publique o serviço e receba propostas de engenheiros e técnicos com registro
+              conferido.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/registro">
+              <Link to="/orcamento">
                 <Button size="md">
-                  Publicar um serviço
+                  Solicitar orçamento
                   <ArrowRight size={16} />
                 </Button>
               </Link>
-              <Link to="/buscar">
+              <Link to="/registro">
                 <Button variant="secondary" size="md">
-                  Buscar profissionais
+                  Publicar um serviço
                 </Button>
+              </Link>
+              <Link
+                to="/buscar"
+                className="inline-flex items-center px-2 py-2.5 text-sm font-medium text-blueprint hover:underline"
+              >
+                Buscar profissionais
               </Link>
             </div>
             <ul className="mt-8 flex flex-col gap-2.5">
@@ -115,7 +112,7 @@ export function Landing() {
           </div>
 
           <aside aria-label="Como funciona a verificação" className="rounded border-2 border-ink/15 bg-white p-6">
-            <p className="font-mono text-xs uppercase tracking-wide text-ink/40">Como o selo é concedido</p>
+            <p className="font-mono text-xs uppercase tracking-wide text-ink/40">Como o selo de verificado é concedido</p>
             <ol className="mt-5 flex flex-col gap-5">
               {VERIFICATION_STEPS.map(({ icon: Icon, text }, index) => (
                 <li key={text} className="flex items-start gap-4">
@@ -148,25 +145,26 @@ export function Landing() {
             </h2>
             <p className="mt-4 text-paper/70">
               Poeira combustível, máquinas, espaços confinados e trabalho em altura concentram os riscos mais graves da
-              armazenagem. A TecMatch conecta cooperativas, cerealistas, indústrias e terminais a profissionais habilitados.
+              armazenagem. A TecMatch elabora estudos, laudos e projetos com ART para cooperativas, cerealistas,
+              indústrias e terminais.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/diagnostico-seguranca-silos">
-                <Button>Autodiagnóstico gratuito</Button>
+              <Link to="/orcamento?servico=agro">
+                <Button>Solicitar orçamento</Button>
               </Link>
               <Link
-                to="/blog/seguranca-em-unidades-armazenadoras-de-graos"
+                to="/agroindustria"
                 className="inline-flex items-center rounded border-2 border-paper/40 px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-paper hover:text-ink"
               >
-                Ler o guia completo
+                Ver soluções para o agro
               </Link>
             </div>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 md:col-span-3">
-            {AGRO_TOPICS.map(({ slug, icon: Icon, title, description }) => (
-              <li key={slug}>
+            {AGRO_CARDS.map(({ to, icon: Icon, title, description }) => (
+              <li key={to}>
                 <Link
-                  to={`/blog/${slug}`}
+                  to={to}
                   className="block h-full rounded border-2 border-paper/15 bg-paper/5 p-5 transition-colors hover:border-signal"
                 >
                   <Icon size={22} className="text-signal" aria-hidden="true" />
@@ -181,7 +179,7 @@ export function Landing() {
 
       <section className="border-y-2 border-ink/10 bg-white py-14">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-display text-2xl font-semibold text-ink">Áreas atendidas</h2>
+          <h2 className="font-display text-2xl font-semibold text-ink">Áreas dos profissionais da rede</h2>
           <div className="mt-6 flex flex-wrap gap-2">
             {CATEGORIES.map((category) => (
               <Link
@@ -197,7 +195,7 @@ export function Landing() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="font-display text-2xl font-semibold text-ink">Como funciona</h2>
+        <h2 className="font-display text-2xl font-semibold text-ink">Como funciona o marketplace</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {STEPS.map((step, index) => (
             <div key={step.title} className="border-t-2 border-ink pt-4">
@@ -219,8 +217,8 @@ export function Landing() {
               Prefere não comparar propostas? Contrate a TecMatch diretamente.
             </h2>
             <p className="mt-3 max-w-lg text-ink/70">
-              A TecMatch seleciona e acompanha o profissional técnico certo para o seu projeto, do início à
-              entrega — um único ponto de contato para sua empresa.
+              A TecMatch assume o seu projeto técnico do início à entrega, com equipe própria e, quando preciso,
+              profissionais selecionados da rede — um único ponto de contato para sua empresa.
             </p>
           </div>
           <div className="md:text-right">

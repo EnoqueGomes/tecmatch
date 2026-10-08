@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { CreateServiceRequest } from './pages/CreateServiceRequest';
+import { Agro } from './pages/Agro';
 import { Dashboard } from './pages/Dashboard';
 import { Diagnostic } from './pages/Diagnostic';
 import { GuideArticle } from './pages/GuideArticle';
@@ -15,6 +16,8 @@ import { Login } from './pages/Login';
 import { ManagedService } from './pages/ManagedService';
 import { NotFound } from './pages/NotFound';
 import { Privacy } from './pages/Privacy';
+import { Quote } from './pages/Quote';
+import { ServicePage } from './pages/ServicePage';
 import { ProfessionalProfilePage } from './pages/ProfessionalProfilePage';
 import { Register } from './pages/Register';
 import { SearchProfessionals } from './pages/SearchProfessionals';
@@ -41,6 +44,9 @@ export default function App() {
           <Route path="/registro" element={<Register />} />
           <Route path="/buscar" element={<SearchProfessionals />} />
           <Route path="/servico-gerenciado" element={<ManagedService />} />
+          <Route path="/agroindustria" element={<Agro />} />
+          <Route path="/orcamento" element={<Quote />} />
+          <Route path="/servicos/:slug" element={<ServicePage />} />
           <Route path="/diagnostico-seguranca-silos" element={<Diagnostic />} />
           <Route path="/blog" element={<Guides />} />
           <Route path="/blog/:slug" element={<GuideArticle />} />

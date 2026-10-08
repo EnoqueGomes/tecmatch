@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
 import { RichText } from '@/components/ui/RichText';
 import { findGuide, GUIDES } from '@/content/guides';
+import { findService } from '@/content/services';
 import { COMPANY } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { formatGuideDate } from './Guides';
@@ -23,7 +24,7 @@ export function GuideArticle() {
   const guide = slug ? findGuide(slug) : undefined;
 
   useDocumentMeta({
-    title: guide?.title ?? 'Guia não encontrado',
+    title: guide?.metaTitle ?? guide?.title ?? 'Guia não encontrado',
     description: guide?.description,
     noindex: !guide,
   });
@@ -35,6 +36,7 @@ export function GuideArticle() {
     .sort((a, b) => Number(b.sector === guide.sector) - Number(a.sector === guide.sector))
     .slice(0, 4);
   const reviewer = COMPANY.reviewer;
+  const service = guide.service && guide.service !== 'agro' ? findService(guide.service) : undefined;
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-16">
@@ -123,6 +125,28 @@ export function GuideArticle() {
           <Button>{guide.cta.label}</Button>
         </Link>
       </div>
+
+      {guide.sector === 'agro' && (
+        <p className="mt-6 rounded border-2 border-ink/10 bg-white p-5 text-ink/80">
+          {service ? (
+            <>
+              Precisa de um profissional habilitado para isso? Veja como a TecMatch ajuda:{' '}
+              <Link to={`/servicos/${service.slug}`} className="font-medium text-blueprint underline underline-offset-2">
+                {service.title}
+              </Link>
+              .
+            </>
+          ) : (
+            <>
+              Conheça os serviços da TecMatch para unidades de grãos:{' '}
+              <Link to="/agroindustria" className="font-medium text-blueprint underline underline-offset-2">
+                soluções para agroindústria
+              </Link>
+              .
+            </>
+          )}
+        </p>
+      )}
 
       <LinkedInCallout className="mt-6" />
 

@@ -1,7 +1,8 @@
 import { Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GUIDES } from '@/content/guides';
-import { COMPANY } from '@/content/site';
+import { SERVICES } from '@/content/services';
+import { COMPANY, REGIONS } from '@/content/site';
 
 const LINK = 'text-ink/60 hover:text-ink';
 
@@ -14,13 +15,15 @@ export function Footer() {
         <div>
           <p className="font-display font-semibold text-ink">TecMatch</p>
           <p className="mt-2 text-ink/60">
-            Engenheiros e técnicos com registro profissional conferido, em Curitiba e no Paraná.
+            Empresa de engenharia: estudos, laudos e projetos com ART. Também marketplace de engenheiros e técnicos com
+            registro profissional conferido.
           </p>
           <address className="mt-4 flex flex-col gap-1 not-italic text-ink/60">
             <span>{COMPANY.legalName}</span>
             {COMPANY.cnpj && <span>CNPJ {COMPANY.cnpj}</span>}
+            {COMPANY.crea && <span>{COMPANY.crea}</span>}
             <span>
-              {COMPANY.city}/{COMPANY.state}
+              {COMPANY.city}/{COMPANY.state} · atendimento no {REGIONS.map((region) => region.uf).join(', ')}
             </span>
             <a
               href={`https://wa.me/${COMPANY.whatsapp}`}
@@ -50,6 +53,9 @@ export function Footer() {
         </div>
         <nav aria-label="Serviços" className="flex flex-col gap-2">
           <p className="font-medium text-ink">Serviços</p>
+          <Link to="/orcamento" className="font-medium text-ink hover:text-blueprint">
+            Solicitar orçamento
+          </Link>
           <Link to="/buscar" className={LINK}>
             Buscar profissionais
           </Link>
@@ -65,6 +71,14 @@ export function Footer() {
         </nav>
         <nav aria-label="Agroindústria" className="flex flex-col gap-2">
           <p className="font-medium text-ink">Agroindústria e grãos</p>
+          <Link to="/agroindustria" className="font-medium text-ink hover:text-blueprint">
+            Soluções para agroindústria
+          </Link>
+          {SERVICES.map((service) => (
+            <Link key={service.slug} to={`/servicos/${service.slug}`} className={LINK}>
+              {service.title}
+            </Link>
+          ))}
           {agroGuides.map((guide) => (
             <Link key={guide.slug} to={`/blog/${guide.slug}`} className={LINK}>
               {guide.title}

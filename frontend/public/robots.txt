@@ -1,4 +1,19 @@
+# As páginas privadas (painel, admin, login, pedidos) já são bloqueadas para o
+# Google por cabeçalho noindex (vercel.json). Aqui liberamos buscadores e
+# assistentes de IA a lerem o conteúdo público.
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://www.tecmatch.com.br/sitemap.xml

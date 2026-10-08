@@ -544,8 +544,8 @@ function ResultView({
       <div className="mt-10 rounded border-2 border-moss/40 bg-moss/5 p-6">
         <p className="font-display text-lg font-semibold text-ink">Quer transformar isso em plano de ação?</p>
         <p className="mt-1 text-sm text-ink/70">
-          A TecMatch conecta sua unidade a profissionais habilitados para estudo de classificação de áreas, adequação à
-          NR-12, NR-33 e NR-35, e acompanha o projeto do início à entrega.
+          A TecMatch elabora o estudo de classificação de áreas, a adequação à NR-12 e os projetos de acesso e ancoragem
+          (NR-33 e NR-35), com ART, e acompanha tudo do início à entrega.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
@@ -557,8 +557,8 @@ function ResultView({
             <MessageCircle size={16} aria-hidden="true" />
             Falar com a equipe no WhatsApp
           </a>
-          <Link to="/servico-gerenciado">
-            <Button variant="secondary">Conhecer o TecMatch Gerenciado</Button>
+          <Link to="/orcamento?servico=agro">
+            <Button variant="secondary">Solicitar orçamento</Button>
           </Link>
         </div>
       </div>

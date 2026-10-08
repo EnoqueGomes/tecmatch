@@ -1,9 +1,10 @@
 // Tabela das páginas públicas que viram HTML estático no build. Cada uma leva
 // título, descrição, endereço oficial e dados estruturados próprios.
-import { DIAGNOSTIC_FAQ, HOME_FAQ, MANAGED_FAQ } from './content/faq';
+import { AGRO_FAQ, DIAGNOSTIC_FAQ, HOME_FAQ, MANAGED_FAQ } from './content/faq';
 import { GUIDES } from './content/guides';
 import { META } from './content/meta';
-import { COMPANY, LAST_UPDATE, SITE_URL } from './content/site';
+import { SERVICES } from './content/services';
+import { COMPANY, LAST_UPDATE, REGIONS, SITE_URL } from './content/site';
 import { canonicalUrl, formatTitle } from './lib/seo';
 
 export interface SeoPage {
@@ -26,6 +27,23 @@ const faqPage = (items: { question: string; answer: string }[]) => ({
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 });
+
+const areaServed = REGIONS.map((region) => ({ '@type': 'State', name: region.name }));
+// Mesmo identificador (@id) usado no JSON-LD da empresa em index.html: assim o
+// Google entende que todas as páginas falam da mesma organização.
+const ORG_ID = `${SITE_URL}/#organization`;
+const provider = { '@type': 'ProfessionalService', '@id': ORG_ID, name: COMPANY.brand, url: `${SITE_URL}/` };
+
+// Autor dos guias: a pessoa responsável pela revisão técnica, se informada em
+// site.ts; senão, a própria empresa.
+const guideAuthor = COMPANY.reviewer.name
+  ? {
+      '@type': 'Person',
+      name: COMPANY.reviewer.name,
+      ...(COMPANY.reviewer.role ? { jobTitle: COMPANY.reviewer.role } : {}),
+      worksFor: { '@id': ORG_ID },
+    }
+  : provider;
 
 const breadcrumbs = (items: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org',
@@ -74,9 +92,9 @@ export function getSeoPages(): SeoPage[] {
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'TecMatch Gerenciado',
-          serviceType: 'Gestão de serviços técnicos e de engenharia',
-          provider: { '@type': 'Organization', name: COMPANY.brand, url: `${SITE_URL}/` },
-          areaServed: { '@type': 'State', name: 'Paraná' },
+          serviceType: 'Gestão e execução de serviços técnicos e de engenharia',
+          provider,
+          areaServed,
           url: canonicalUrl('/servico-gerenciado'),
         },
         breadcrumbs([
@@ -85,6 +103,69 @@ export function getSeoPages(): SeoPage[] {
         ]),
       ],
     },
+    {
+      path: '/agroindustria',
+      file: 'agroindustria.html',
+      title: formatTitle(META.agro.title),
+      description: META.agro.description,
+      ogType: 'website',
+      lastmod: LAST_UPDATE,
+      inSitemap: true,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: 'Segurança em unidades de grãos e agroindústria',
+          serviceType: 'Engenharia de segurança para unidades de grãos',
+          description: META.agro.description,
+          provider,
+          areaServed,
+          url: canonicalUrl('/agroindustria'),
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Serviços para unidades de grãos',
+            itemListElement: SERVICES.map((service) => ({
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: service.title, url: canonicalUrl(`/servicos/${service.slug}`) },
+            })),
+          },
+        },
+        faqPage(AGRO_FAQ),
+        breadcrumbs([
+          { name: 'Início', path: '/' },
+          { name: 'Agroindústria', path: '/agroindustria' },
+        ]),
+      ],
+    },
+    ...SERVICES.map(
+      (service): SeoPage => ({
+        path: `/servicos/${service.slug}`,
+        file: `servicos/${service.slug}.html`,
+        title: formatTitle(service.title),
+        description: service.description,
+        ogType: 'website',
+        lastmod: LAST_UPDATE,
+        inSitemap: true,
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: service.title,
+            serviceType: service.whatsappTopic,
+            description: service.description,
+            provider,
+            areaServed,
+            url: canonicalUrl(`/servicos/${service.slug}`),
+          },
+          faqPage(service.faq),
+          breadcrumbs([
+            { name: 'Início', path: '/' },
+            { name: 'Agroindústria', path: '/agroindustria' },
+            { name: service.title, path: `/servicos/${service.slug}` },
+          ]),
+        ],
+      }),
+    ),
     {
       path: '/diagnostico-seguranca-silos',
       file: 'diagnostico-seguranca-silos.html',
@@ -120,7 +201,7 @@ export function getSeoPages(): SeoPage[] {
       (guide): SeoPage => ({
         path: `/blog/${guide.slug}`,
         file: `blog/${guide.slug}.html`,
-        title: formatTitle(guide.title),
+        title: formatTitle(guide.metaTitle ?? guide.title),
         description: guide.description,
         ogType: 'article',
         lastmod: guide.updatedAt,
@@ -135,8 +216,8 @@ export function getSeoPages(): SeoPage[] {
             dateModified: guide.updatedAt,
             inLanguage: 'pt-BR',
             mainEntityOfPage: canonicalUrl(`/blog/${guide.slug}`),
-            author: { '@type': 'Organization', name: COMPANY.brand, url: `${SITE_URL}/` },
-            publisher: { '@type': 'Organization', name: COMPANY.brand, url: `${SITE_URL}/` },
+            author: guideAuthor,
+            publisher: provider,
           },
           breadcrumbs([
             { name: 'Início', path: '/' },
