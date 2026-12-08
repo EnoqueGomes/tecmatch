@@ -15,8 +15,10 @@ import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { ManagedService } from './pages/ManagedService';
 import { NotFound } from './pages/NotFound';
+import { Pericias } from './pages/Pericias';
 import { Privacy } from './pages/Privacy';
 import { Quote } from './pages/Quote';
+import { Services } from './pages/Services';
 import { ServicePage } from './pages/ServicePage';
 import { ProfessionalProfilePage } from './pages/ProfessionalProfilePage';
 import { Register } from './pages/Register';
@@ -45,7 +47,9 @@ export default function App() {
           <Route path="/buscar" element={<SearchProfessionals />} />
           <Route path="/servico-gerenciado" element={<ManagedService />} />
           <Route path="/agroindustria" element={<Agro />} />
+          <Route path="/vistorias-e-pericias" element={<Pericias />} />
           <Route path="/orcamento" element={<Quote />} />
+          <Route path="/servicos" element={<Services />} />
           <Route path="/servicos/:slug" element={<ServicePage />} />
           <Route path="/diagnostico-seguranca-silos" element={<Diagnostic />} />
           <Route path="/blog" element={<Guides />} />

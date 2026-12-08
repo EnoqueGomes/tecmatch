@@ -7,8 +7,18 @@
 // pede outra especialidade, a TecMatch envolve profissionais da rede (com registro
 // conferido). Não publique preços: use o pedido de orçamento.
 
+export type ServiceSegment = 'agro' | 'eletrica' | 'acustica';
+
+// Segmentos: nome e página "mãe" usada na trilha de navegação (breadcrumb).
+export const SEGMENTS: Record<ServiceSegment, { label: string; path: string; parentLabel: string }> = {
+  agro: { label: 'Agroindústria', path: '/agroindustria', parentLabel: 'Agroindústria' },
+  eletrica: { label: 'Engenharia elétrica', path: '/servicos', parentLabel: 'Serviços' },
+  acustica: { label: 'Acústica e vibração', path: '/servicos', parentLabel: 'Serviços' },
+};
+
 export interface ServicePage {
   slug: string;
+  segment: ServiceSegment;
   title: string; // título curto (aba do navegador e Google)
   heading: string; // título da página (h1)
   description: string;
@@ -20,11 +30,16 @@ export interface ServicePage {
   relatedGuides: string[]; // slugs de guias
   sources: string[];
   whatsappTopic: string; // texto usado na mensagem de WhatsApp
+  // Lista detalhada de serviços da área, agrupada (opcional).
+  catalog?: { group: string; items: { name: string; note?: string }[] }[];
+  // Aviso de transparência sobre o que é feito com parceiros (opcional).
+  partnerNote?: string;
 }
 
 export const SERVICES: ServicePage[] = [
   {
     slug: 'classificacao-de-areas-poeira-combustivel',
+    segment: 'agro',
     title: 'Classificação de áreas de poeira combustível em silos',
     heading: 'Estudo de classificação de áreas com poeira combustível para unidades de grãos',
     description:
@@ -85,6 +100,7 @@ export const SERVICES: ServicePage[] = [
   },
   {
     slug: 'adequacao-nr-12-maquinas-graos',
+    segment: 'agro',
     title: 'Adequação à NR-12 de máquinas em unidades de grãos',
     heading: 'Adequação à NR-12 de elevadores, transportadores e máquinas de grãos',
     description:
@@ -146,6 +162,7 @@ export const SERVICES: ServicePage[] = [
   },
   {
     slug: 'espacos-confinados-altura-silos',
+    segment: 'agro',
     title: 'NR-33 e NR-35 em silos, moegas e torres',
     heading: 'Espaços confinados e trabalho em altura em silos, moegas e torres',
     description:
@@ -209,6 +226,301 @@ export const SERVICES: ServicePage[] = [
     ],
     whatsappTopic: 'projeto de acesso, ancoragem e resgate em silos e moegas (NR-33 e NR-35)',
   },
+  // ======================= ENGENHARIA ELÉTRICA =======================
+  {
+    slug: 'projetos-eletricos-industriais',
+    segment: 'eletrica',
+    title: 'Projetos elétricos industriais: BT, MT, SPDA e solar',
+    heading: 'Projetos elétricos de baixa e média tensão, SPDA, aterramento e energia solar',
+    description:
+      'Projetos elétricos de baixa e média tensão, SPDA, aterramento, entrada de energia, solar, iluminação e as built para indústrias, com ART.',
+    intro: [
+      'Um projeto elétrico bem feito garante segurança, aprovação na concessionária e espaço para a empresa crescer sem refazer a instalação. A TecMatch elabora projetos elétricos para indústrias, agroindústrias e empreendimentos comerciais, conforme as normas da ABNT e as exigências da concessionária local, com ART.',
+      'Em unidades com poeira combustível, como silos, armazéns e fábricas de ração, o projeto também precisa respeitar a classificação de áreas: instalações nas zonas 20, 21 e 22 seguem a ABNT NBR IEC 60079-14.',
+    ],
+    whenNeeded: [
+      'Obra nova, ampliação ou mudança de layout da planta.',
+      'Aumento de carga, troca do padrão de entrada ou nova subestação.',
+      'A instalação não tem desenhos atualizados: a NR-10 exige esquemas unifilares atualizados das instalações elétricas.',
+      'Estudo de migração para o mercado livre de energia ou de geração própria com energia solar.',
+      'Exigência do Corpo de Bombeiros para alarme de incêndio, SPDA ou iluminação de emergência.',
+    ],
+    catalog: [
+      {
+        group: 'Instalações e entrada de energia',
+        items: [
+          { name: 'Instalações elétricas de baixa tensão', note: 'ABNT NBR 5410' },
+          { name: 'Instalações elétricas de média tensão', note: 'ABNT NBR 14039' },
+          { name: 'Entrada de energia, com acompanhamento da aprovação na concessionária' },
+          { name: 'Barramento blindado (bus way)' },
+          { name: 'Projeto executivo com detalhamento eletromecânico da infraestrutura' },
+        ],
+      },
+      {
+        group: 'Proteção e segurança',
+        items: [
+          { name: 'SPDA (para-raios)', note: 'ABNT NBR 5419' },
+          { name: 'Aterramento elétrico' },
+          { name: 'Detecção e alarme de incêndio', note: 'ABNT NBR 17240' },
+          { name: 'Iluminação interna, externa e de emergência', note: 'ABNT NBR ISO/CIE 8995-1 e NBR 10898' },
+        ],
+      },
+      {
+        group: 'Energia e planejamento',
+        items: [
+          { name: 'Energia solar fotovoltaica', note: 'geração distribuída, Lei 14.300/2022' },
+          { name: 'Migração para o mercado livre de energia', note: 'levantamento técnico e adequação da instalação e da medição' },
+          { name: 'Plano Diretor de Elétrica (PDE)', note: 'planejamento da expansão da planta' },
+          { name: 'As built', note: 'desenhos da instalação como ela realmente está' },
+          { name: 'Análise e correção de projetos de terceiros', note: 'conferência com as normas vigentes' },
+        ],
+      },
+    ],
+    includesHeading: 'O que você recebe',
+    includes: [
+      'Memorial descritivo e memorial de cálculo.',
+      'Diagrama unifilar, plantas e detalhes de montagem.',
+      'Especificação e lista de materiais.',
+      'Documentação no padrão da concessionária, quando houver entrada de energia.',
+      'ART do engenheiro responsável.',
+    ],
+    faq: [
+      {
+        question: 'Preciso de projeto elétrico para uma instalação que já existe?',
+        answer:
+          'Se a instalação não tem desenhos atualizados, sim: a NR-10 obriga as empresas a manter esquemas unifilares atualizados, com as especificações do aterramento e dos dispositivos de proteção. O projeto as built registra a instalação como ela realmente está e serve de base para manutenção, laudos e ampliações.',
+      },
+      {
+        question: 'A TecMatch acompanha a aprovação na concessionária?',
+        answer:
+          'Sim. Preparamos o projeto e a documentação no padrão da concessionária e acompanhamos a análise até a liberação. Prazos e exigências variam de uma concessionária para outra.',
+      },
+      {
+        question: 'Quem pode migrar para o mercado livre de energia?',
+        answer:
+          'Desde janeiro de 2024, todos os consumidores atendidos em alta tensão (Grupo A) podem migrar, conforme a Portaria MME nº 50/2022. Quem tem carga abaixo de 500 kW participa por meio de um comercializador varejista. A viabilidade econômica depende do perfil de consumo; a parte técnica inclui adequar a instalação e a medição.',
+      },
+      {
+        question: 'Quanto custa um projeto elétrico?',
+        answer:
+          'Depende da potência, da complexidade e do que entra no escopo (entrada de energia, média tensão, SPDA, iluminação). Por isso não publicamos tabela de preços: solicite um orçamento, e a TecMatch retorna com escopo, prazo e valor.',
+      },
+    ],
+    relatedGuides: ['art-e-trt-responsabilidade-tecnica', 'como-contratar-engenheiro-ou-tecnico-checklist'],
+    sources: [
+      'NR-10: Segurança em Instalações e Serviços em Eletricidade. Confira sempre a versão vigente.',
+      'ABNT NBR 5410 (baixa tensão), NBR 14039 (média tensão), NBR 5419 (SPDA), NBR 17240 (detecção e alarme de incêndio), NBR 10898 (iluminação de emergência), NBR ISO/CIE 8995-1 (iluminação de ambientes de trabalho) e NBR IEC 60079-14 (áreas classificadas).',
+      'Lei nº 14.300/2022 (geração distribuída) e Portaria MME nº 50/2022 (abertura do mercado livre para o Grupo A).',
+      'Normas técnicas de fornecimento da concessionária local.',
+    ],
+    whatsappTopic: 'projeto elétrico',
+  },
+  {
+    slug: 'laudos-eletricos-nr-10-spda-termografia',
+    segment: 'eletrica',
+    title: 'Laudos elétricos: NR-10, SPDA, aterramento e termografia',
+    heading: 'Laudos elétricos: instalações (NR-10), SPDA, aterramento, termografia e qualidade de energia',
+    description:
+      'Laudos de instalações elétricas (NR-10 e NBR 5410), SPDA, aterramento, termografia, qualidade de energia e recebimento de obras, com ART.',
+    intro: [
+      'O laudo elétrico mostra, com inspeção e medições, se a instalação está segura e de acordo com as normas, e o que precisa ser corrigido. É um documento cobrado pela fiscalização do trabalho, pelo Corpo de Bombeiros, por seguradoras e em auditorias de clientes.',
+      'A TecMatch faz as inspeções e medições em campo, com instrumentos calibrados, e emite o laudo com ART, fotos, resultados e um plano de correção priorizado.',
+    ],
+    whenNeeded: [
+      'A empresa precisa montar ou atualizar o Prontuário das Instalações Elétricas da NR-10.',
+      'Vistoria ou renovação de licença no Corpo de Bombeiros (SPDA, iluminação de emergência).',
+      'Depois de ampliação, reforma ou entrega de obra elétrica.',
+      'Queima de equipamentos, desarmes frequentes, aquecimento em painéis ou multa por baixo fator de potência.',
+      'Exigência de seguradora, auditoria de cliente ou certificação.',
+    ],
+    catalog: [
+      {
+        group: 'Instalações e segurança',
+        items: [
+          { name: 'Laudo das instalações elétricas', note: 'NR-10 e ABNT NBR 5410' },
+          { name: 'Laudo de aterramento elétrico', note: 'fixo ou temporário' },
+          { name: 'Laudo de aterramento de equipamentos' },
+        ],
+      },
+      {
+        group: 'SPDA (para-raios)',
+        items: [
+          { name: 'Laudo de SPDA', note: 'ABNT NBR 5419' },
+          { name: 'Medição de continuidade elétrica das estruturas', note: 'armaduras usadas como parte do SPDA' },
+        ],
+      },
+      {
+        group: 'Diagnóstico e desempenho',
+        items: [
+          { name: 'Termografia em instalações, painéis e equipamentos', note: 'localiza pontos quentes antes da falha' },
+          { name: 'Análise da qualidade da energia', note: 'harmônicos, fator de potência e variações de tensão' },
+          { name: 'Laudo de iluminação interna, externa e de emergência', note: 'medição de iluminância' },
+        ],
+      },
+      {
+        group: 'Obras e tributário',
+        items: [
+          { name: 'Laudo de entrega e recebimento de obras elétricas' },
+          {
+            name: 'Laudo técnico de consumo de energia para crédito de ICMS',
+            note: 'apura a energia usada no processo produtivo',
+          },
+        ],
+      },
+    ],
+    includesHeading: 'O que o laudo traz',
+    includes: [
+      'Inspeção visual e medições com instrumentos de calibração válida.',
+      'Registro fotográfico de cada ponto avaliado.',
+      'Não conformidades classificadas por gravidade, com a norma de referência.',
+      'Plano de correção priorizado.',
+      'ART do engenheiro responsável.',
+    ],
+    faq: [
+      {
+        question: 'Quem precisa ter o Prontuário das Instalações Elétricas?',
+        answer:
+          'A NR-10 exige o prontuário dos estabelecimentos com carga instalada superior a 75 kW. Ele reúne, entre outros documentos, os esquemas unifilares, os procedimentos, os resultados de inspeções e medições do aterramento e do SPDA, a especificação dos EPIs e EPCs e a comprovação de capacitação dos trabalhadores.',
+      },
+      {
+        question: 'Qual a validade do laudo de SPDA?',
+        answer:
+          'A ABNT NBR 5419 define a periodicidade das inspeções conforme o nível de proteção e o tipo de estrutura, e o Corpo de Bombeiros de cada estado pode ter exigência própria. Por isso a próxima inspeção é indicada no próprio laudo, de acordo com o seu caso.',
+      },
+      {
+        question: 'A termografia substitui o laudo das instalações?',
+        answer:
+          'Não. A termografia encontra aquecimentos anormais em conexões, painéis e equipamentos, mas não avalia sozinha proteção, aterramento e conformidade com as normas. Ela complementa o laudo das instalações e a manutenção preditiva.',
+      },
+      {
+        question: 'O laudo para crédito de ICMS garante a restituição do imposto?',
+        answer:
+          'Não. O laudo técnico apura quanto da energia é consumida no processo produtivo. O direito ao crédito e a forma de aproveitamento dependem da legislação do ICMS de cada estado e devem ser conduzidos pelo contador ou advogado tributarista da empresa.',
+      },
+      {
+        question: 'Quanto custa um laudo elétrico?',
+        answer:
+          'Depende do tamanho da instalação, da quantidade de painéis e estruturas e dos ensaios necessários. Por isso não publicamos tabela de preços: solicite um orçamento, e a TecMatch retorna com escopo, prazo e valor.',
+      },
+    ],
+    relatedGuides: ['art-e-trt-responsabilidade-tecnica', 'como-verificar-registro-crea-crt'],
+    sources: [
+      'NR-10: Segurança em Instalações e Serviços em Eletricidade. Confira sempre a versão vigente.',
+      'ABNT NBR 5410, NBR 14039, NBR 5419, NBR ISO/CIE 8995-1 e NBR 10898.',
+      'PRODIST, Módulo 8 (ANEEL): qualidade da energia elétrica.',
+      'Lei Complementar nº 87/1996 e legislação do ICMS de cada estado, para o crédito de energia elétrica.',
+    ],
+    whatsappTopic: 'laudo elétrico',
+  },
+
+  // ======================= ACÚSTICA E VIBRAÇÃO =======================
+  {
+    slug: 'acustica-ruido-ambiental-vibracao',
+    segment: 'acustica',
+    title: 'Acústica e vibração: ruído ambiental, edificações e simulação',
+    heading: 'Acústica e vibração: ruído ambiental, desempenho de edificações, simulação e medições especiais',
+    description:
+      'Ruído ambiental (NBR 10151 e 10152), desempenho acústico (NBR 15575), simulação ISO 9613-2, vibração em edificações e medições especiais, com ART.',
+    intro: [
+      'Ruído e vibração aparecem no licenciamento ambiental, em reclamações de vizinhança, na entrega de imóveis e em projetos de infraestrutura. Cada situação tem norma e método próprios, e o resultado só vale se a medição for feita com instrumentos calibrados e procedimento correto.',
+      'A TecMatch conduz esses estudos com a equipe de engenharia e, nos ensaios mais especializados, com especialistas e laboratórios parceiros, sempre com responsável técnico identificado e ART.',
+    ],
+    whenNeeded: [
+      'O órgão ambiental pede laudo de ruído para a licença de operação ou para a renovação.',
+      'A empresa recebeu reclamação de vizinhos ou notificação por ruído ou vibração.',
+      'Um novo empreendimento (indústria, parque eólico, aeroporto) precisa prever o ruído antes de ser construído.',
+      'A construtora precisa comprovar o desempenho acústico de uma edificação habitacional.',
+      'Obras, máquinas ou tráfego estão causando vibração em edificações vizinhas.',
+    ],
+    catalog: [
+      {
+        group: 'Ruído ambiental',
+        items: [
+          { name: 'Medição de ruído ambiental em áreas habitadas', note: 'ABNT NBR 10151' },
+          { name: 'Níveis de ruído em ambientes internos', note: 'ABNT NBR 10152' },
+          { name: 'Simulação e mapas de ruído', note: 'ISO 9613-2, propagação sonora ao ar livre' },
+          { name: 'Estudos de ruído para parques eólicos' },
+          { name: 'Estudo acústico aeroportuário', note: 'referência: RBAC 161 da ANAC' },
+        ],
+      },
+      {
+        group: 'Edificações',
+        items: [
+          { name: 'Desempenho acústico de edificações habitacionais', note: 'ABNT NBR 15575' },
+          { name: 'Simulação do isolamento acústico de fachadas', note: 'ABNT NBR 15575-4' },
+          { name: 'Acústica de salas', note: 'reverberação e inteligibilidade em auditórios, salas de aula e estúdios' },
+        ],
+      },
+      {
+        group: 'Vibração',
+        items: [
+          {
+            name: 'Vibração em edificações causada por obras, indústrias ou tráfego',
+            note: 'em SP, Decisão de Diretoria CETESB nº 215/2007/E',
+          },
+        ],
+      },
+      {
+        group: 'Medições especiais e consultoria',
+        items: [
+          { name: 'Dosimetria de fones e headsets', note: 'ISO 11904-2, técnica com manequim' },
+          { name: 'Ruído a bordo em prova de mar', note: 'Código de Ruído da IMO, Resolução MSC.337(91)' },
+          {
+            name: 'Calibração de medidores de nível sonoro e calibradores acústicos',
+            note: 'em laboratório parceiro acreditado na RBC (Cgcre/Inmetro)',
+          },
+          { name: 'Consultoria em controle de ruído', note: 'barreiras, enclausuramentos e silenciadores' },
+        ],
+      },
+    ],
+    partnerNote:
+      'A TecMatch não é laboratório de calibração. A calibração de instrumentos é feita por laboratório parceiro acreditado na Rede Brasileira de Calibração (RBC), e os ensaios mais especializados podem envolver especialistas parceiros, sob a coordenação da TecMatch.',
+    includesHeading: 'O que o estudo traz',
+    includes: [
+      'Plano de medição ou de simulação, com os pontos e períodos avaliados.',
+      'Medições com instrumentos de calibração válida e rastreável.',
+      'Relatório com resultados, mapas quando aplicável e comparação com os limites da norma.',
+      'Recomendações de controle de ruído ou vibração.',
+      'Responsável técnico identificado e ART.',
+    ],
+    faq: [
+      {
+        question: 'Qual a diferença entre a NBR 10151 e a NBR 10152?',
+        answer:
+          'A NBR 10151 trata da medição e avaliação do ruído em áreas habitadas, como o de uma indústria percebido pela vizinhança, com limites que variam conforme o tipo de área e o período do dia. A NBR 10152 traz valores de referência para o conforto acústico em ambientes internos, como escritórios, salas de aula e hospitais.',
+      },
+      {
+        question: 'Laudo de ruído ambiental é o mesmo que avaliação de ruído ocupacional?',
+        answer:
+          'Não. O ruído ambiental avalia o incômodo à comunidade e segue as normas da ABNT e as exigências do órgão ambiental. A exposição dos trabalhadores ao ruído é outra avaliação, ligada à NR-15 e aos programas de saúde e segurança da empresa.',
+      },
+      {
+        question: 'Para que serve a simulação pela ISO 9613-2?',
+        answer:
+          'Para prever o nível de ruído que um empreendimento vai gerar no entorno antes de ele existir, considerando distância, terreno e barreiras. É útil no licenciamento e para testar medidas de controle no projeto, quando ainda custam menos.',
+      },
+      {
+        question: 'Os instrumentos precisam de calibração RBC?',
+        answer:
+          'Para medições usadas em laudos, os instrumentos devem ter certificado de calibração válido. A calibração em laboratório acreditado na RBC garante a rastreabilidade dos resultados. A TecMatch não é laboratório de calibração: esse serviço é feito por laboratório parceiro acreditado.',
+      },
+      {
+        question: 'Quanto custa um estudo acústico?',
+        answer:
+          'Depende do tipo de estudo, da quantidade de pontos e períodos de medição e da necessidade de simulação. Por isso não publicamos tabela de preços: solicite um orçamento, e a TecMatch retorna com escopo, prazo e valor.',
+      },
+    ],
+    relatedGuides: ['art-e-trt-responsabilidade-tecnica'],
+    sources: [
+      'ABNT NBR 10151 (ruído em áreas habitadas), NBR 10152 (ambientes internos) e NBR 15575 (desempenho de edificações habitacionais, inclusive a parte 4, sobre vedações verticais).',
+      'ISO 9613-2 (atenuação do som na propagação ao ar livre) e ISO 11904-2 (som de fontes próximas ao ouvido, técnica com manequim).',
+      'IMO, Resolução MSC.337(91): Código de Níveis de Ruído a Bordo de Navios.',
+      'CETESB, Decisão de Diretoria nº 215/2007/E (vibração em atividades poluidoras, estado de São Paulo); ANAC, RBAC 161 (zoneamento de ruído de aeródromos).',
+      'Inmetro/Cgcre: Rede Brasileira de Calibração (RBC).',
+    ],
+    whatsappTopic: 'estudo de acústica e vibração',
+  },
 ];
 
 export const findService = (slug: string) => SERVICES.find((service) => service.slug === slug);
+export const servicesOf = (segment: ServiceSegment) => SERVICES.filter((service) => service.segment === segment);

@@ -4,9 +4,11 @@ import { Logo } from '../ui/Logo';
 import { Button } from '../ui/Button';
 
 const PUBLIC_LINKS = [
+  { to: '/servicos', label: 'Serviços' },
   { to: '/buscar', label: 'Buscar profissionais' },
   { to: '/servico-gerenciado', label: 'TecMatch Gerenciado' },
   { to: '/agroindustria', label: 'Agroindústria' },
+  { to: '/vistorias-e-pericias', label: 'Perícias' },
   { to: '/blog', label: 'Guias' },
   { to: '/diagnostico-seguranca-silos', label: 'Diagnóstico grátis' },
 ];

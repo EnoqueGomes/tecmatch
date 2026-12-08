@@ -122,3 +122,51 @@ export const AGRO_FAQ = [
       'No marketplace você publica o serviço, recebe propostas e escolhe o profissional. Contratando a TecMatch diretamente (inclusive pelo TecMatch Gerenciado), a TecMatch assume o projeto do início à entrega, com um único ponto de contato.',
   },
 ];
+
+export const SERVICES_FAQ = [
+  {
+    question: 'A TecMatch emite ART em todos os serviços?',
+    answer:
+      'Sim. Os estudos, laudos e projetos são entregues com ART do engenheiro responsável. Quando parte do trabalho é feita por um parceiro, como a calibração de instrumentos em laboratório acreditado, a entrega inclui também o documento emitido por ele.',
+  },
+  {
+    question: 'Em quais estados a TecMatch atende?',
+    answer: `A sede é em Curitiba/PR e atendemos empresas em ${REGIONS_TEXT}. Para outros estados, fale com a equipe.`,
+  },
+  {
+    question: 'Como funciona o orçamento?',
+    answer:
+      'Você descreve a necessidade pelo formulário ou pelo WhatsApp. A equipe entende o caso (por conversa e, quando necessário, visita técnica) e retorna com escopo, prazo e valor. Não publicamos tabela de preços porque cada instalação é diferente.',
+  },
+  {
+    question: 'Qual a diferença entre contratar a TecMatch e usar o marketplace?',
+    answer:
+      'Contratando a TecMatch, a própria empresa elabora o trabalho e responde por ele, com ART. No marketplace, você publica um pedido e escolhe entre propostas de profissionais independentes com registro conferido.',
+  },
+];
+
+export const PERICIAS_FAQ = [
+  {
+    question: 'O que faz um assistente técnico em uma perícia?',
+    answer:
+      'O assistente técnico é o profissional indicado pela parte para acompanhar a perícia. Ele acompanha a diligência junto com o perito do juízo, ajuda o advogado a formular quesitos, elabora um parecer técnico próprio e, quando o laudo pericial tem falhas, fundamenta a impugnação.',
+  },
+  {
+    question: 'A TecMatch atua como perito assistente para empresas e escritórios de advocacia?',
+    answer:
+      'Sim. A TecMatch atende empresas, cooperativas, escritórios de advocacia, proprietários e condomínios. Um engenheiro acompanha o caso desde a triagem e, quando preciso, a TecMatch seleciona e supervisiona um profissional da rede com a especialidade adequada.',
+  },
+  {
+    question: 'É possível contestar um laudo pericial desfavorável?',
+    answer:
+      'Sim. Diante de um laudo com inconsistências, omissões ou conclusões que não condizem com os fatos, a TecMatch elabora subsídios técnicos para a manifestação da parte e, quando cabível, quesitos suplementares.',
+  },
+  {
+    question: 'Os laudos e pareceres têm ART?',
+    answer: `Sim. Laudos e pareceres são elaborados por engenheiro habilitado e acompanhados de ART (Anotação de Responsabilidade Técnica).${CREA_NOTE}`,
+  },
+  {
+    question: 'Em quais estados a TecMatch faz vistorias e perícias?',
+    answer: `Atendemos em ${REGIONS_TEXT}, com sede em Curitiba/PR. Para outros estados, fale com a equipe para confirmar o seu caso.`,
+  },
+];

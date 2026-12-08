@@ -1,7 +1,7 @@
 import { Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GUIDES } from '@/content/guides';
-import { SERVICES } from '@/content/services';
+import { servicesOf } from '@/content/services';
 import { COMPANY, REGIONS } from '@/content/site';
 
 const LINK = 'text-ink/60 hover:text-ink';
@@ -56,11 +56,22 @@ export function Footer() {
           <Link to="/orcamento" className="font-medium text-ink hover:text-blueprint">
             Solicitar orçamento
           </Link>
+          <Link to="/servicos" className={LINK}>
+            Todos os serviços de engenharia
+          </Link>
+          {[...servicesOf('eletrica'), ...servicesOf('acustica')].map((service) => (
+            <Link key={service.slug} to={`/servicos/${service.slug}`} className={LINK}>
+              {service.title}
+            </Link>
+          ))}
           <Link to="/buscar" className={LINK}>
             Buscar profissionais
           </Link>
           <Link to="/servico-gerenciado" className={LINK}>
             TecMatch Gerenciado
+          </Link>
+          <Link to="/vistorias-e-pericias" className={LINK}>
+            Vistorias e perícias
           </Link>
           <Link to="/diagnostico-seguranca-silos" className={LINK}>
             Autodiagnóstico para unidades de grãos
@@ -74,7 +85,7 @@ export function Footer() {
           <Link to="/agroindustria" className="font-medium text-ink hover:text-blueprint">
             Soluções para agroindústria
           </Link>
-          {SERVICES.map((service) => (
+          {servicesOf('agro').map((service) => (
             <Link key={service.slug} to={`/servicos/${service.slug}`} className={LINK}>
               {service.title}
             </Link>

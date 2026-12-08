@@ -1,9 +1,9 @@
 // Tabela das páginas públicas que viram HTML estático no build. Cada uma leva
 // título, descrição, endereço oficial e dados estruturados próprios.
-import { AGRO_FAQ, DIAGNOSTIC_FAQ, HOME_FAQ, MANAGED_FAQ } from './content/faq';
+import { AGRO_FAQ, DIAGNOSTIC_FAQ, HOME_FAQ, MANAGED_FAQ, PERICIAS_FAQ, SERVICES_FAQ } from './content/faq';
 import { GUIDES } from './content/guides';
 import { META } from './content/meta';
-import { SERVICES } from './content/services';
+import { SEGMENTS, SERVICES, servicesOf } from './content/services';
 import { COMPANY, LAST_UPDATE, REGIONS, SITE_URL } from './content/site';
 import { canonicalUrl, formatTitle } from './lib/seo';
 
@@ -124,7 +124,7 @@ export function getSeoPages(): SeoPage[] {
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'Serviços para unidades de grãos',
-            itemListElement: SERVICES.map((service) => ({
+            itemListElement: servicesOf('agro').map((service) => ({
               '@type': 'Offer',
               itemOffered: { '@type': 'Service', name: service.title, url: canonicalUrl(`/servicos/${service.slug}`) },
             })),
@@ -134,6 +134,59 @@ export function getSeoPages(): SeoPage[] {
         breadcrumbs([
           { name: 'Início', path: '/' },
           { name: 'Agroindústria', path: '/agroindustria' },
+        ]),
+      ],
+    },
+    {
+      path: '/servicos',
+      file: 'servicos.html',
+      title: formatTitle(META.services.title),
+      description: META.services.description,
+      ogType: 'website',
+      lastmod: LAST_UPDATE,
+      inSitemap: true,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Serviços de engenharia da TecMatch',
+          itemListElement: SERVICES.map((service, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: service.title,
+            url: canonicalUrl(`/servicos/${service.slug}`),
+          })),
+        },
+        faqPage(SERVICES_FAQ),
+        breadcrumbs([
+          { name: 'Início', path: '/' },
+          { name: 'Serviços', path: '/servicos' },
+        ]),
+      ],
+    },
+    {
+      path: '/vistorias-e-pericias',
+      file: 'vistorias-e-pericias.html',
+      title: formatTitle(META.pericias.title),
+      description: META.pericias.description,
+      ogType: 'website',
+      lastmod: '2026-11-04',
+      inSitemap: true,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: 'Vistorias, perícias e assistência técnica pericial',
+          serviceType: 'Perícia técnica e assistente técnico',
+          description: META.pericias.description,
+          provider,
+          areaServed,
+          url: canonicalUrl('/vistorias-e-pericias'),
+        },
+        faqPage(PERICIAS_FAQ),
+        breadcrumbs([
+          { name: 'Início', path: '/' },
+          { name: 'Vistorias e perícias', path: '/vistorias-e-pericias' },
         ]),
       ],
     },
@@ -160,7 +213,7 @@ export function getSeoPages(): SeoPage[] {
           faqPage(service.faq),
           breadcrumbs([
             { name: 'Início', path: '/' },
-            { name: 'Agroindústria', path: '/agroindustria' },
+            { name: SEGMENTS[service.segment].parentLabel, path: SEGMENTS[service.segment].path },
             { name: service.title, path: `/servicos/${service.slug}` },
           ]),
         ],

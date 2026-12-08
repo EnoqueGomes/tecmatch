@@ -5,7 +5,7 @@ import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
 import { AGRO_FAQ } from '@/content/faq';
 import { GUIDES } from '@/content/guides';
 import { META } from '@/content/meta';
-import { SERVICES } from '@/content/services';
+import { servicesOf } from '@/content/services';
 import { COMPANY, REGIONS_TEXT } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -52,7 +52,7 @@ export function Agro() {
       <section className="mt-16">
         <h2 className="font-display text-2xl font-semibold text-ink">Serviços para unidades de grãos</h2>
         <ul className="mt-6 grid gap-5 md:grid-cols-3">
-          {SERVICES.map((service, index) => {
+          {servicesOf('agro').map((service, index) => {
             const Icon = SERVICE_ICONS[index] ?? ArrowUpFromLine;
             return (
               <li key={service.slug}>

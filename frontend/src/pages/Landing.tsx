@@ -18,7 +18,7 @@ import { CATEGORIES } from '@/content/categories';
 import { HOME_FAQ } from '@/content/faq';
 import { GUIDES } from '@/content/guides';
 import { META } from '@/content/meta';
-import { SERVICES } from '@/content/services';
+import { servicesOf } from '@/content/services';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const STEPS = [
@@ -45,7 +45,7 @@ const TRUST = [
 const SERVICE_ICONS = [Flame, Cog, Warehouse];
 
 const AGRO_CARDS = [
-  ...SERVICES.map((service, index) => ({
+  ...servicesOf('agro').map((service, index) => ({
     to: `/servicos/${service.slug}`,
     icon: SERVICE_ICONS[index] ?? Warehouse,
     title: service.title,
@@ -174,6 +174,32 @@ export function Landing() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16" aria-labelledby="servicos-title">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="servicos-title" className="font-display text-2xl font-semibold text-ink">
+              Também elaboramos, com ART
+            </h2>
+            <p className="mt-2 max-w-xl text-ink/70">Engenharia elétrica, acústica e vibração para indústrias e empreendimentos.</p>
+          </div>
+          <Link to="/servicos" className="text-sm font-medium text-signal-dark hover:underline">
+            Ver todos os serviços
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {[...servicesOf('eletrica'), ...servicesOf('acustica')].map((service) => (
+            <article key={service.slug} className="border-t-2 border-ink pt-4">
+              <h3 className="font-display text-lg font-semibold leading-snug text-ink">
+                <Link to={`/servicos/${service.slug}`} className="hover:text-blueprint">
+                  {service.title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm text-ink/70">{service.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 

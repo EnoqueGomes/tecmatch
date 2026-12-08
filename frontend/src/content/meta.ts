@@ -21,10 +21,20 @@ export const META = {
     description:
       'Classificação de áreas de poeira, NR-12, NR-33 e NR-35 em silos e armazéns: estudos e laudos com ART no PR, SC, RS, SP e MS. Autodiagnóstico gratuito.',
   },
+  pericias: {
+    title: 'Vistorias e perícias técnicas com assistente técnico',
+    description:
+      'Perito assistente, acompanhamento de diligências, pareceres e impugnação de laudos com ART. Perícias trabalhistas, de máquinas, edificações e agroindústria no PR, SC, RS, SP e MS.',
+  },
   diagnostic: {
     title: 'Autodiagnóstico de segurança para unidades de grãos',
     description:
       'Responda 20 perguntas e veja seu nível de adequação em poeira combustível, NR-12, NR-33 e NR-35. Gratuito, para silos, armazéns, cooperativas e terminais.',
+  },
+  services: {
+    title: 'Serviços de engenharia: laudos, projetos e estudos com ART',
+    description:
+      'Projetos e laudos elétricos, acústica e vibração e segurança em unidades de grãos, com ART. Atendimento no PR, SC, RS, SP e MS.',
   },
   quote: {
     title: 'Solicitar orçamento de laudo ou projeto de engenharia',

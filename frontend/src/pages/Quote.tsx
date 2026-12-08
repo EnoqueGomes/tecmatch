@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { TextArea } from '@/components/ui/TextArea';
 import { META } from '@/content/meta';
-import { SERVICES } from '@/content/services';
+import { SEGMENTS, SERVICES, servicesOf, type ServiceSegment } from '@/content/services';
 import { COMPANY } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -19,6 +19,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 // serviço escolhido no começo da mensagem.
 const OTHER = 'outro';
 const AGRO = 'agro';
+const PERICIAS = 'pericias';
 
 export function Quote() {
   // Página de formulário: não precisa aparecer no Google.
@@ -27,7 +28,7 @@ export function Quote() {
   const [params] = useSearchParams();
   const initial = params.get('servico');
   const initialValue =
-    initial === AGRO || SERVICES.some((service) => service.slug === initial) ? (initial as string) : '';
+    initial === AGRO || initial === PERICIAS || SERVICES.some((service) => service.slug === initial) ? (initial as string) : '';
 
   const [service, setService] = useState(initialValue);
   const [form, setForm] = useState({ companyName: '', contactName: '', email: '', phone: '', description: '' });
@@ -40,6 +41,7 @@ export function Quote() {
 
   function serviceLabel(value: string) {
     if (value === AGRO) return 'Segurança em unidade de grãos (ainda não sei qual serviço)';
+    if (value === PERICIAS) return 'Vistoria, perícia ou assistência técnica pericial';
     if (value === OTHER) return 'Outro serviço de engenharia';
     return SERVICES.find((item) => item.slug === value)?.title ?? 'Não informado';
   }
@@ -68,7 +70,7 @@ export function Quote() {
     <div className="mx-auto max-w-2xl px-6 py-16">
       <h1 className="font-display text-4xl font-semibold leading-tight text-ink">Solicitar orçamento</h1>
       <p className="mt-4 text-lg text-ink/70">
-        Conte o que a sua unidade precisa. A equipe da {COMPANY.brand} retorna com uma proposta de escopo e prazo, depois de
+        Conte o que a sua empresa precisa. A equipe da {COMPANY.brand} retorna com uma proposta de escopo e prazo, depois de
         entender o seu caso. Não publicamos tabela de preços porque cada unidade é diferente.
       </p>
 
@@ -105,12 +107,19 @@ export function Quote() {
             <option value="" disabled>
               Selecione
             </option>
-            {SERVICES.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.title}
-              </option>
+            {(Object.keys(SEGMENTS) as ServiceSegment[]).map((segment) => (
+              <optgroup key={segment} label={SEGMENTS[segment].label}>
+                {servicesOf(segment).map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    {item.title}
+                  </option>
+                ))}
+                {segment === 'agro' && (
+                  <option value={AGRO}>Segurança em unidade de grãos: ainda não sei qual serviço</option>
+                )}
+              </optgroup>
             ))}
-            <option value={AGRO}>Segurança em unidade de grãos: ainda não sei qual serviço</option>
+            <option value={PERICIAS}>Vistoria, perícia ou assistente técnico</option>
             <option value={OTHER}>Outro serviço de engenharia</option>
           </Select>
           <div className="grid gap-4 sm:grid-cols-2">
