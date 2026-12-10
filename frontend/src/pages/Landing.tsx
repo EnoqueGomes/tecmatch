@@ -6,6 +6,8 @@ import {
   FileText,
   Flame,
   MapPin,
+  MessageCircle,
+  Quote as QuoteIcon,
   Search,
   ShieldCheck,
   Warehouse,
@@ -19,7 +21,43 @@ import { HOME_FAQ } from '@/content/faq';
 import { GUIDES } from '@/content/guides';
 import { META } from '@/content/meta';
 import { servicesOf } from '@/content/services';
+import { COMPANY, PROOF_STATS, TESTIMONIALS } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+
+const WHATSAPP_HOME = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+  'Olá! Vim pelo site da TecMatch e gostaria de falar sobre um serviço de engenharia.',
+)}`;
+
+// Normas que a TecMatch aplica nos serviços publicados (mesma lista das páginas de serviço).
+const NORMS = [
+  'NR-10',
+  'NR-12',
+  'NR-33',
+  'NR-35',
+  'NBR 5410',
+  'NBR 10151 e 10152',
+  'NBR 15575',
+  'ISO 9613-2',
+  'Zonas 20, 21 e 22 (poeira combustível)',
+];
+
+// Mesmo passo a passo mostrado em cada página de serviço.
+const ENGINEERING_STEPS = [
+  {
+    title: 'Você conta o que precisa',
+    description: 'Peça um orçamento pelo site, comece pelo autodiagnóstico gratuito ou fale com a equipe no WhatsApp.',
+  },
+  {
+    title: 'A TecMatch define escopo e proposta',
+    description:
+      'Entendemos o seu caso, por conversa e, quando necessário, visita técnica, e retornamos com escopo, prazo e valor.',
+  },
+  {
+    title: 'Execução com responsabilidade técnica',
+    description:
+      'O trabalho é elaborado por engenheiro habilitado e entregue com ART. Quando o escopo pede outra especialidade, envolvemos profissionais da rede com registro conferido.',
+  },
+];
 
 const STEPS = [
   {
@@ -74,13 +112,15 @@ export function Landing() {
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
-            <h1 className="font-display text-4xl font-semibold leading-tight text-ink md:text-5xl">
+            <p className="font-mono text-xs uppercase tracking-wide text-signal-dark">
+              Engenharia · Curitiba/PR · {COMPANY.cnpj && `CNPJ ${COMPANY.cnpj}`}
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-ink md:text-5xl">
               Engenharia com ART e profissionais técnicos verificados.
             </h1>
             <p className="mt-5 max-w-lg text-lg text-ink/70">
-              A TecMatch elabora estudos, laudos e projetos de engenharia para indústrias e agroindústrias. Precisa de um
-              profissional avulso? Publique o serviço e receba propostas de engenheiros e técnicos com registro
-              conferido.
+              A TecMatch elabora estudos, laudos e projetos de engenharia para indústrias e agroindústrias, com a
+              responsabilidade técnica de um engenheiro habilitado.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/orcamento">
@@ -89,18 +129,24 @@ export function Landing() {
                   <ArrowRight size={16} />
                 </Button>
               </Link>
-              <Link to="/registro">
+              <a href={WHATSAPP_HOME} target="_blank" rel="noopener noreferrer">
                 <Button variant="secondary" size="md">
-                  Publicar um serviço
+                  <MessageCircle size={16} aria-hidden="true" />
+                  Falar no WhatsApp
                 </Button>
-              </Link>
-              <Link
-                to="/buscar"
-                className="inline-flex items-center px-2 py-2.5 text-sm font-medium text-blueprint hover:underline"
-              >
-                Buscar profissionais
-              </Link>
+              </a>
             </div>
+            <p className="mt-5 text-sm text-ink/60">
+              Precisa de um profissional avulso?{' '}
+              <Link to="/registro" className="font-medium text-blueprint hover:underline">
+                Publique o serviço
+              </Link>{' '}
+              ou{' '}
+              <Link to="/buscar" className="font-medium text-blueprint hover:underline">
+                busque profissionais
+              </Link>
+              .
+            </p>
             <ul className="mt-8 flex flex-col gap-2.5">
               {TRUST.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-2.5 text-sm text-ink/70">
@@ -130,6 +176,19 @@ export function Landing() {
               Perfis sem selo ainda não tiveram o registro conferido.
             </p>
           </aside>
+        </div>
+      </section>
+
+      <section className="border-y-2 border-ink/10 bg-white py-6" aria-label="Normas atendidas">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 md:flex-row md:items-center md:gap-6">
+          <p className="shrink-0 font-mono text-xs uppercase tracking-wide text-ink/50">Normas que aplicamos</p>
+          <ul className="flex flex-wrap gap-2">
+            {NORMS.map((norm) => (
+              <li key={norm} className="rounded border-2 border-ink/15 px-2.5 py-1 text-sm font-medium text-ink/80">
+                {norm}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -203,7 +262,62 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="border-y-2 border-ink/10 bg-white py-14">
+      <section className="bg-white py-16" aria-labelledby="como-trabalhamos-title">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 id="como-trabalhamos-title" className="font-display text-2xl font-semibold text-ink">
+            Como a TecMatch trabalha
+          </h2>
+          <p className="mt-2 max-w-xl text-ink/70">Do primeiro contato à entrega do documento com ART.</p>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {ENGINEERING_STEPS.map((step, index) => (
+              <div key={step.title} className="border-t-2 border-ink pt-4">
+                <span className="font-mono text-sm text-ink/40">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="mt-2 font-display text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm text-ink/70">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {(PROOF_STATS.length > 0 || TESTIMONIALS.length > 0) && (
+        <section className="bg-ink py-16" aria-labelledby="prova-title">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 id="prova-title" className="font-display text-2xl font-semibold text-paper">
+              Quem já trabalhou com a TecMatch
+            </h2>
+            {PROOF_STATS.length > 0 && (
+              <dl className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+                {PROOF_STATS.map((stat) => (
+                  <div key={stat.label} className="border-t-2 border-signal pt-3">
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="font-display text-4xl font-semibold text-paper">{stat.value}</dd>
+                    <p className="mt-1 text-sm text-paper/70" aria-hidden="true">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {TESTIMONIALS.length > 0 && (
+              <div className="mt-10 grid gap-6 md:grid-cols-2">
+                {TESTIMONIALS.map((item) => (
+                  <figure key={item.name} className="rounded border-2 border-paper/15 bg-paper/5 p-6">
+                    <QuoteIcon size={20} className="text-signal" aria-hidden="true" />
+                    <blockquote className="mt-3 text-paper/90">{item.quote}</blockquote>
+                    <figcaption className="mt-4 text-sm text-paper/60">
+                      <span className="font-medium text-paper">{item.name}</span>, {item.role}
+                      {item.company && ` · ${item.company}`}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="border-y-2 border-ink/10 bg-paper py-14">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-display text-2xl font-semibold text-ink">Áreas dos profissionais da rede</h2>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -295,6 +409,34 @@ export function Landing() {
                 <p className="mt-2 text-sm text-ink/70">{item.answer}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t-2 border-ink/10 bg-signal/10 py-14" aria-labelledby="cta-final-title">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 id="cta-final-title" className="font-display text-2xl font-semibold text-ink">
+              Conte o que a sua unidade precisa
+            </h2>
+            <p className="mt-2 max-w-xl text-ink/70">
+              Você recebe uma proposta com escopo, prazo e valor. Sem compromisso e sem tabela genérica: cada caso é
+              analisado pela equipe técnica.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/orcamento">
+              <Button size="md">
+                Solicitar orçamento
+                <ArrowRight size={16} />
+              </Button>
+            </Link>
+            <a href={WHATSAPP_HOME} target="_blank" rel="noopener noreferrer">
+              <Button variant="secondary" size="md">
+                <MessageCircle size={16} aria-hidden="true" />
+                Falar no WhatsApp
+              </Button>
+            </a>
           </div>
         </div>
       </section>
