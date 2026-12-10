@@ -4,7 +4,7 @@ export const META = {
   home: {
     title: 'TecMatch | Engenharia, laudos com ART e profissionais técnicos',
     description:
-      'Empresa de engenharia: estudos, laudos e projetos com ART para indústrias e agroindústrias no PR, SC, RS, SP e MS, e marketplace de engenheiros e técnicos.',
+      'Empresa de engenharia: estudos, laudos e projetos com ART para indústrias e agroindústrias no PR, SC, RS, SP, MS e MT, e marketplace de engenheiros e técnicos.',
   },
   managed: {
     title: 'TecMatch Gerenciado: contrate a TecMatch diretamente',
@@ -19,12 +19,12 @@ export const META = {
   agro: {
     title: 'Segurança em unidades de grãos e agroindústria',
     description:
-      'Classificação de áreas de poeira, NR-12, NR-33 e NR-35 em silos e armazéns: estudos e laudos com ART no PR, SC, RS, SP e MS. Autodiagnóstico gratuito.',
+      'Classificação de áreas de poeira, NR-12, NR-33 e NR-35 em silos e armazéns: estudos e laudos com ART no PR, SC, RS, SP, MS e MT. Autodiagnóstico gratuito.',
   },
   pericias: {
     title: 'Vistorias e perícias técnicas com assistente técnico',
     description:
-      'Perito assistente, acompanhamento de diligências, pareceres e impugnação de laudos com ART. Perícias trabalhistas, de máquinas, edificações e agroindústria no PR, SC, RS, SP e MS.',
+      'Perito assistente, acompanhamento de diligências, pareceres e impugnação de laudos com ART. Perícias trabalhistas, de máquinas, edificações e agroindústria no PR, SC, RS, SP, MS e MT.',
   },
   diagnostic: {
     title: 'Autodiagnóstico de segurança para unidades de grãos',
@@ -34,7 +34,7 @@ export const META = {
   services: {
     title: 'Serviços de engenharia: laudos, projetos e estudos com ART',
     description:
-      'Projetos e laudos elétricos, acústica e vibração e segurança em unidades de grãos, com ART. Atendimento no PR, SC, RS, SP e MS.',
+      'Projetos e laudos elétricos, acústica e vibração e segurança em unidades de grãos, com ART. Atendimento no PR, SC, RS, SP, MS e MT.',
   },
   quote: {
     title: 'Solicitar orçamento de laudo ou projeto de engenharia',

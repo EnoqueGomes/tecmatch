@@ -56,9 +56,10 @@ export const REGIONS = [
   { uf: 'RS', name: 'Rio Grande do Sul' },
   { uf: 'SP', name: 'São Paulo' },
   { uf: 'MS', name: 'Mato Grosso do Sul' },
+  { uf: 'MT', name: 'Mato Grosso' },
 ];
 
-// "Paraná, Santa Catarina, Rio Grande do Sul, São Paulo e Mato Grosso do Sul"
+// "Paraná, Santa Catarina, Rio Grande do Sul, São Paulo, Mato Grosso do Sul e Mato Grosso"
 export const REGIONS_TEXT = REGIONS.map((region) => region.name)
   .join(', ')
   .replace(/, ([^,]*)$/, ' e $1');

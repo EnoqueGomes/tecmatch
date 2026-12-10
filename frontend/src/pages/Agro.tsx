@@ -6,7 +6,7 @@ import { AGRO_FAQ } from '@/content/faq';
 import { GUIDES } from '@/content/guides';
 import { META } from '@/content/meta';
 import { servicesOf } from '@/content/services';
-import { COMPANY, REGIONS_TEXT } from '@/content/site';
+import { ServiceAreas } from '@/components/ui/ServiceAreas';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const SERVICE_ICONS = [Flame, Cog, Warehouse];
@@ -82,13 +82,9 @@ export function Agro() {
         </ul>
       </section>
 
-      <section className="mt-16">
-        <h2 className="font-display text-2xl font-semibold text-ink">Onde atendemos</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-ink/80">
-          A sede é em {COMPANY.city}/{COMPANY.state} e atendemos unidades de grãos em {REGIONS_TEXT}. Para outros
-          estados, fale com a equipe para confirmar o seu caso.
-        </p>
-      </section>
+      <div className="mt-6">
+        <ServiceAreas topic="serviços para unidades de grãos" />
+      </div>
 
       <section className="mt-16">
         <h2 className="font-display text-2xl font-semibold text-ink">Guias técnicos do setor</h2>
