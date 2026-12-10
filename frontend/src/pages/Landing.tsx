@@ -77,7 +77,7 @@ const STEPS = [
 const TRUST = [
   { icon: FileText, text: 'Estudos, laudos e projetos com ART' },
   { icon: ShieldCheck, text: 'Profissionais da rede com registro conferido (Crea ou CRT)' },
-  { icon: MapPin, text: 'Atendimento no PR, SC, RS, SP e MS' },
+  { icon: MapPin, text: 'Atendimento no PR, SC, RS, SP, MS e MT' },
 ];
 
 const SERVICE_ICONS = [Flame, Cog, Warehouse];

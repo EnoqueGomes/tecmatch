@@ -20,7 +20,8 @@ import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
 import { PERICIAS_FAQ } from '@/content/faq';
 import { META } from '@/content/meta';
-import { COMPANY, REGIONS, REGIONS_TEXT } from '@/content/site';
+import { ServiceAreas } from '@/components/ui/ServiceAreas';
+import { COMPANY, REGIONS } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 // Página de vistorias, perícias e assistência técnica pericial.
@@ -324,10 +325,7 @@ export function Pericias() {
             </div>
           ))}
         </div>
-        <p className="mt-10 max-w-3xl leading-relaxed text-ink/80">
-          A sede é em {COMPANY.city}/{COMPANY.state} e atendemos vistorias e perícias em {REGIONS_TEXT}. Para outros
-          estados, fale com a equipe para confirmar o seu caso.
-        </p>
+        <ServiceAreas topic="vistorias e perícias" />
       </section>
 
       {/* Perguntas frequentes */}

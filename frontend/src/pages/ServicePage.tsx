@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
+import { ServiceAreas } from '@/components/ui/ServiceAreas';
 import { findGuide } from '@/content/guides';
 import { findService, SEGMENTS } from '@/content/services';
-import { COMPANY, REGIONS_TEXT } from '@/content/site';
+import { COMPANY } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { NotFound } from './NotFound';
 
@@ -134,13 +135,7 @@ export function ServicePage() {
         </p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-display text-2xl font-semibold text-ink">Onde atendemos</h2>
-        <p className="mt-3 leading-relaxed text-ink/80">
-          A sede é em {COMPANY.city}/{COMPANY.state} e atendemos empresas em {REGIONS_TEXT}. Para outros estados, fale
-          com a equipe.
-        </p>
-      </section>
+      <ServiceAreas topic="este serviço" />
 
       <section className="mt-10">
         <h2 className="font-display text-2xl font-semibold text-ink">Perguntas frequentes</h2>
