@@ -25,13 +25,13 @@ export function Navbar() {
   }
 
   return (
-    <header className="border-b-2 border-ink/10 bg-paper">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/">
+    <header className="z-40 border-b-2 border-ink/10 bg-paper/95 backdrop-blur xl:sticky xl:top-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
+        <Link to="/" className="shrink-0">
           <Logo />
         </Link>
         <nav className="flex items-center gap-4 md:gap-6">
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-5 xl:flex">
             {PUBLIC_LINKS.map((item) => (
               <Link key={item.to} to={item.to} className={LINK}>
                 {item.label}
@@ -48,7 +48,7 @@ export function Navbar() {
                   Verificações
                 </Link>
               )}
-              <span className="hidden text-sm text-ink/60 lg:inline">Olá, {user.name.split(' ')[0]}</span>
+              <span className="hidden text-sm text-ink/60 xl:inline">Olá, {user.name.split(' ')[0]}</span>
               <Button variant="ghost" size="sm" onClick={handleLogout}>
                 Sair
               </Button>
@@ -58,8 +58,11 @@ export function Navbar() {
               <Link to="/login" className={LINK}>
                 Entrar
               </Link>
-              <Link to="/registro">
-                <Button size="sm">Cadastrar</Button>
+              <Link to="/registro" className={`${LINK} hidden sm:block`}>
+                Cadastrar
+              </Link>
+              <Link to="/orcamento">
+                <Button size="sm">Orçamento</Button>
               </Link>
             </>
           )}
@@ -68,7 +71,7 @@ export function Navbar() {
       {/* No celular os links públicos ficam numa segunda linha, pra não estourar a largura. */}
       <nav
         aria-label="Seções do site"
-        className="flex gap-5 overflow-x-auto border-t border-ink/10 px-6 py-2.5 lg:hidden"
+        className="flex gap-5 overflow-x-auto border-t border-ink/10 px-6 py-2.5 xl:hidden"
       >
         {PUBLIC_LINKS.map((item) => (
           <Link key={item.to} to={item.to} className={LINK}>

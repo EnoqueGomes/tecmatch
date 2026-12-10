@@ -38,8 +38,11 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-paper">
       <ScrollToTop />
+      <a href="#conteudo" className="skip-link">
+        Pular para o conteúdo
+      </a>
       <Navbar />
-      <main className="flex-1">
+      <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />

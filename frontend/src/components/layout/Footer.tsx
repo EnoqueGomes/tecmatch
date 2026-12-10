@@ -1,4 +1,4 @@
-import { Linkedin } from 'lucide-react';
+import { Linkedin, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GUIDES } from '@/content/guides';
 import { servicesOf } from '@/content/services';
@@ -47,6 +47,17 @@ export function Footer() {
               >
                 <Linkedin size={14} aria-hidden="true" />
                 LinkedIn da TecMatch
+              </a>
+            )}
+            {COMPANY.youtube && (
+              <a
+                href={COMPANY.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-blueprint hover:underline"
+              >
+                <Youtube size={14} aria-hidden="true" />
+                Canal da TecMatch no YouTube
               </a>
             )}
           </address>

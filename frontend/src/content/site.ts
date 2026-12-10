@@ -7,7 +7,7 @@
 export const SITE_URL = 'https://www.tecmatch.com.br';
 
 // Data da última mudança relevante de conteúdo (usada no sitemap).
-export const LAST_UPDATE = '2026-10-08';
+export const LAST_UPDATE = '2026-12-10';
 
 export const COMPANY = {
   brand: 'TecMatch',
@@ -21,6 +21,8 @@ export const COMPANY = {
   email: '', // ex: 'contato@tecmatch.com.br'
   // Endereço da página da empresa no LinkedIn, ex: 'https://www.linkedin.com/company/tecmatch'
   linkedin: 'https://www.linkedin.com/company/tecmatch-br',
+  // Canal da TecMatch no YouTube. Vazio = não aparece.
+  youtube: 'https://www.youtube.com/@TecMatch',
   // Registro da empresa no Crea (sinal de confiança que o Google e os clientes
   // procuram em sites de engenharia). Ex: 'Crea-PR nº 000000/PR'. Vazio = não aparece.
   crea: '',
@@ -28,6 +30,22 @@ export const COMPANY = {
   // Se preencher, aparece "Revisão técnica: nome, cargo, registro" em cada guia.
   reviewer: { name: '', role: '', registration: '' },
 };
+
+// PROVA SOCIAL. Preencha só com informação real e autorizada: cada lista vazia
+// simplesmente não aparece no site. Assim que houver itens, a seção surge sozinha
+// na página inicial.
+export interface Testimonial {
+  quote: string; // texto aprovado pelo cliente
+  name: string; // nome de quem falou, com autorização
+  role: string; // cargo, ex: 'Gerente de operações'
+  company?: string; // ex: 'Cooperativa X' (omita se o cliente pediu anonimato)
+}
+export interface ProofStat {
+  value: string; // ex: '12'
+  label: string; // ex: 'profissionais com registro conferido'
+}
+export const TESTIMONIALS: Testimonial[] = [];
+export const PROOF_STATS: ProofStat[] = [];
 
 // Estados atendidos pelos serviços de engenharia da TecMatch (usado no texto das
 // páginas e nos dados estruturados). A sede é no Paraná. Se algum estado deixar
