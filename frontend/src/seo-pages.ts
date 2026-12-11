@@ -281,6 +281,16 @@ export function getSeoPages(): SeoPage[] {
       }),
     ),
     {
+      path: '/investidores',
+      file: 'investidores.html',
+      title: formatTitle(META.investors.title),
+      description: META.investors.description,
+      ogType: 'website',
+      lastmod: LAST_UPDATE,
+      inSitemap: false,
+      jsonLd: [],
+    },
+    {
       path: '/privacidade',
       file: 'privacidade.html',
       title: formatTitle(META.privacy.title),

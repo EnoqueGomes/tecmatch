@@ -40,6 +40,11 @@ export const META = {
     title: 'Solicitar orçamento de laudo ou projeto de engenharia',
     description: 'Conte o que a sua unidade precisa e a TecMatch retorna com uma proposta de escopo e prazo.',
   },
+  investors: {
+    title: 'Para investidores e parceiros',
+    description:
+      'A TecMatch é uma startup de engenharia de Curitiba/PR que une laudos e projetos com ART a um marketplace de profissionais verificados. Veja o que já existe e como falar com a equipe.',
+  },
   privacy: {
     title: 'Política de Privacidade',
     description: 'Como a TecMatch coleta, usa e protege os dados pessoais de clientes e profissionais.',
