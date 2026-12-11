@@ -7,7 +7,7 @@
 export const SITE_URL = 'https://www.tecmatch.com.br';
 
 // Data da última mudança relevante de conteúdo (usada no sitemap).
-export const LAST_UPDATE = '2026-12-10';
+export const LAST_UPDATE = '2026-12-11';
 
 export const COMPANY = {
   brand: 'TecMatch',
@@ -63,3 +63,23 @@ export const REGIONS = [
 export const REGIONS_TEXT = REGIONS.map((region) => region.name)
   .join(', ')
   .replace(/, ([^,]*)$/, ' e $1');
+
+// VÍDEO DA PÁGINA INICIAL (YouTube). Para trocar, altere o id (o trecho depois de
+// "watch?v=" ou de "youtu.be/"), o título e a duração. A data é a de publicação no YouTube.
+export interface SiteVideo {
+  id: string;
+  title: string;
+  description: string;
+  uploadDate: string; // AAAA-MM-DD
+  duration: string; // formato ISO 8601, ex: PT1M6S
+  durationLabel: string; // como aparece na capa, ex: 1:06
+}
+export const HOME_VIDEO: SiteVideo = {
+  id: 'jR_TwyE6CtA',
+  title: 'Laudo que só aponta o problema não basta: do diagnóstico à solução',
+  description:
+    'Um bom estudo vai além de apontar o problema: entrega recomendações e procedimentos para reduzir e controlar o acúmulo de pó combustível em silos e túneis de correia, sem trocar equipamentos.',
+  uploadDate: '2026-12-11',
+  duration: 'PT1M6S',
+  durationLabel: '1:06',
+};
