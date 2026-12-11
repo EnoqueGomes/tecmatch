@@ -16,6 +16,7 @@ import { Login } from './pages/Login';
 import { ManagedService } from './pages/ManagedService';
 import { NotFound } from './pages/NotFound';
 import { Pericias } from './pages/Pericias';
+import { Investors } from './pages/Investors';
 import { Privacy } from './pages/Privacy';
 import { Quote } from './pages/Quote';
 import { Services } from './pages/Services';
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="/diagnostico-seguranca-silos" element={<Diagnostic />} />
           <Route path="/blog" element={<Guides />} />
           <Route path="/blog/:slug" element={<GuideArticle />} />
+          <Route path="/investidores" element={<Investors />} />
           <Route path="/privacidade" element={<Privacy />} />
           <Route path="/profissionais/:id" element={<ProfessionalProfilePage />} />
           <Route

@@ -15,7 +15,7 @@ export function Footer() {
         <div>
           <p className="font-display font-semibold text-ink">TecMatch</p>
           <p className="mt-2 text-ink/60">
-            Empresa de engenharia: estudos, laudos e projetos com ART. Também marketplace de engenheiros e técnicos com
+            Startup de engenharia de Curitiba: estudos, laudos e projetos com ART. Também marketplace de engenheiros e técnicos com
             registro profissional conferido.
           </p>
           <address className="mt-4 flex flex-col gap-1 not-italic text-ink/60">
@@ -113,9 +113,14 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-6 pt-6 text-xs text-ink/50">
         <span>© 2026 {COMPANY.legalName}</span>
-        <Link to="/privacidade" className="hover:text-ink">
-          Política de Privacidade
-        </Link>
+        <span className="flex items-center gap-4">
+          <Link to="/investidores" className="hover:text-ink">
+            Para investidores
+          </Link>
+          <Link to="/privacidade" className="hover:text-ink">
+            Política de Privacidade
+          </Link>
+        </span>
       </div>
     </footer>
   );
