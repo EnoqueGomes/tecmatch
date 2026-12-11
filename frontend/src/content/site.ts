@@ -18,7 +18,7 @@ export const COMPANY = {
   state: 'PR',
   whatsapp: '5541999892104',
   whatsappDisplay: '(41) 99989-2104',
-  email: '', // ex: 'contato@tecmatch.com.br'
+  email: 'tecmatchengenharia@gmail.com', // trocar por contato@tecmatch.com.br quando o e-mail do domínio existir
   // Endereço da página da empresa no LinkedIn, ex: 'https://www.linkedin.com/company/tecmatch'
   linkedin: 'https://www.linkedin.com/company/tecmatch-br',
   // Canal da TecMatch no YouTube. Vazio = não aparece.
