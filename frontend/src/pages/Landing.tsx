@@ -16,12 +16,13 @@ import {
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
+import { VideoFacade } from '@/components/ui/VideoFacade';
 import { CATEGORIES } from '@/content/categories';
 import { HOME_FAQ } from '@/content/faq';
 import { GUIDES } from '@/content/guides';
 import { META } from '@/content/meta';
 import { servicesOf } from '@/content/services';
-import { COMPANY, PROOF_STATS, TESTIMONIALS } from '@/content/site';
+import { COMPANY, HOME_VIDEO, PROOF_STATS, TESTIMONIALS } from '@/content/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const WHATSAPP_HOME = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
@@ -189,6 +190,46 @@ export function Landing() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16" aria-labelledby="video-title">
+        <div className="grid items-center gap-10 md:grid-cols-5">
+          <div className="md:col-span-3">
+            <VideoFacade video={HOME_VIDEO} />
+          </div>
+          <div className="md:col-span-2">
+            <p className="font-mono text-xs uppercase tracking-wide text-ink/50">Assista em 1 minuto</p>
+            <h2 id="video-title" className="mt-2 font-display text-2xl font-semibold text-ink">
+              Um bom estudo vai além do problema
+            </h2>
+            <p className="mt-3 leading-relaxed text-ink/80">
+              Apontar o pó combustível não resolve nada sozinho. O estudo da TecMatch entrega recomendações e
+              procedimentos para reduzir e controlar o acúmulo, sem trocar equipamentos.
+            </p>
+            <ul className="mt-4 flex flex-col gap-2 text-sm text-ink/80">
+              <li className="flex gap-2">
+                <ClipboardCheck size={18} className="mt-0.5 shrink-0 text-moss" aria-hidden="true" />
+                Mapa dos pontos de emissão e plano de ação com prioridades
+              </li>
+              <li className="flex gap-2">
+                <ClipboardCheck size={18} className="mt-0.5 shrink-0 text-moss" aria-hidden="true" />
+                Procedimentos de limpeza e controle de fontes de ignição
+              </li>
+              <li className="flex gap-2">
+                <ClipboardCheck size={18} className="mt-0.5 shrink-0 text-moss" aria-hidden="true" />
+                Documento com ART de engenheiro habilitado
+              </li>
+            </ul>
+            <div className="mt-6">
+              <Link to="/diagnostico-seguranca-silos">
+                <Button size="md">
+                  Fazer o autodiagnóstico gratuito
+                  <ArrowRight size={16} />
+                </Button>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

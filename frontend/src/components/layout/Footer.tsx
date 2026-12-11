@@ -57,7 +57,7 @@ export function Footer() {
                 className="inline-flex items-center gap-1.5 font-medium text-blueprint hover:underline"
               >
                 <Youtube size={14} aria-hidden="true" />
-                Canal da TecMatch no YouTube
+                Canal Norma na Prática no YouTube
               </a>
             )}
           </address>
