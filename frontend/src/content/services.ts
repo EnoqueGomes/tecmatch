@@ -7,11 +7,12 @@
 // pede outra especialidade, a TecMatch envolve profissionais da rede (com registro
 // conferido). Não publique preços: use o pedido de orçamento.
 
-export type ServiceSegment = 'agro' | 'eletrica' | 'acustica';
+export type ServiceSegment = 'agro' | 'maquinas' | 'eletrica' | 'acustica';
 
 // Segmentos: nome e página "mãe" usada na trilha de navegação (breadcrumb).
 export const SEGMENTS: Record<ServiceSegment, { label: string; path: string; parentLabel: string }> = {
   agro: { label: 'Agroindústria', path: '/agroindustria', parentLabel: 'Agroindústria' },
+  maquinas: { label: 'Segurança de máquinas (NR-12)', path: '/servicos', parentLabel: 'Serviços' },
   eletrica: { label: 'Engenharia elétrica', path: '/servicos', parentLabel: 'Serviços' },
   acustica: { label: 'Acústica e vibração', path: '/servicos', parentLabel: 'Serviços' },
 };
@@ -35,7 +36,7 @@ export interface ServicePage {
   // Aviso de transparência sobre o que é feito com parceiros (opcional).
   partnerNote?: string;
   // Conjunto de ilustrações exibido na página (opcional).
-  visuals?: 'ruido-vibracao';
+  visuals?: 'ruido-vibracao' | 'nr-12';
 }
 
 export const SERVICES: ServicePage[] = [
@@ -521,6 +522,110 @@ export const SERVICES: ServicePage[] = [
       'Inmetro/Cgcre: Rede Brasileira de Calibração (RBC).',
     ],
     whatsappTopic: 'estudo de acústica e vibração',
+  },
+  {
+    slug: 'seguranca-de-maquinas-nr-12',
+    segment: 'maquinas',
+    visuals: 'nr-12',
+    title: 'Adequação à NR-12: segurança de máquinas e equipamentos',
+    heading: 'Adequação à NR-12: apreciação de riscos, projeto de segurança e laudo de máquinas',
+    description:
+      'Apreciação de riscos (ABNT NBR ISO 12100), plano de ação, projeto de proteções e sistemas de segurança, acompanhamento da implantação e laudo de conformidade com a NR-12, com ART.',
+    intro: [
+      'A NR-12 vale para máquinas novas e usadas, de qualquer setor. A adequação começa por entender os perigos de cada máquina e termina com proteções, dispositivos, comandos e procedimentos que funcionam na rotina da produção, sem soluções genéricas que a equipe acaba desativando.',
+      'A TecMatch conduz o trabalho de ponta a ponta: inventário, apreciação de riscos, plano de ação priorizado, projeto e especificação das medidas, acompanhamento da implantação e laudo de conformidade. Tudo elaborado por engenheiro habilitado e entregue com ART.',
+    ],
+    whenNeeded: [
+      'A empresa não tem inventário de máquinas nem apreciação de riscos, ou os documentos estão desatualizados.',
+      'Máquinas com partes móveis expostas, proteções improvisadas, removidas ou com o intertravamento anulado.',
+      'Houve acidente, quase-acidente, notificação, autuação ou interdição pela fiscalização do trabalho.',
+      'Compra, reforma, mudança de layout ou importação de máquinas e equipamentos.',
+      'Auditoria de cliente, seguradora ou matriz que exige comprovação de conformidade.',
+    ],
+    catalog: [
+      {
+        group: 'Diagnóstico e análise',
+        items: [
+          { name: 'Inventário de máquinas e equipamentos' },
+          { name: 'Diagnóstico de conformidade com a NR-12', note: 'item a item, com registro fotográfico' },
+          { name: 'Apreciação de riscos', note: 'ABNT NBR ISO 12100' },
+          { name: 'Plano de ação priorizado', note: 'com prazos, responsáveis e estimativa de investimento' },
+        ],
+      },
+      {
+        group: 'Projeto de segurança',
+        items: [
+          { name: 'Proteções fixas e móveis', note: 'ABNT NBR ISO 14120 e distâncias da ABNT NBR ISO 13857' },
+          { name: 'Intertravamentos e dispositivos de segurança', note: 'chaves, cortinas de luz, scanners, comandos bimanuais' },
+          { name: 'Sistemas de comando de segurança', note: 'categoria pela ABNT NBR 14153 ou PL pela ISO 13849-1' },
+          { name: 'Parada de emergência, sinalização e bloqueio de energia' },
+          { name: 'Memorial descritivo e especificações para cotação' },
+        ],
+      },
+      {
+        group: 'Implantação e conformidade',
+        items: [
+          { name: 'Acompanhamento técnico da fabricação e da instalação' },
+          { name: 'Validação das proteções e dos sistemas de segurança' },
+          { name: 'Laudo de conformidade com a NR-12', note: 'com ART' },
+          { name: 'Manuais, procedimentos de operação e manutenção' },
+        ],
+      },
+      {
+        group: 'Apoio contínuo',
+        items: [
+          { name: 'Capacitação de operadores e mantenedores', note: 'conforme o conteúdo previsto na NR-12' },
+          { name: 'Apoio técnico em notificação, autuação ou interdição' },
+          { name: 'Revisão da apreciação após mudanças em máquinas ou processo' },
+        ],
+      },
+    ],
+    partnerNote:
+      'A fabricação e a montagem de proteções e a instalação de dispositivos podem ser feitas pela equipe da própria empresa ou por fornecedores parceiros, sempre com o projeto e o acompanhamento técnico da TecMatch.',
+    includesHeading: 'O que você recebe',
+    includes: [
+      'Inventário das máquinas e relatório de diagnóstico com registro fotográfico.',
+      'Apreciação de riscos de cada máquina, com zonas de perigo e nível de risco.',
+      'Plano de ação priorizado, pronto para virar cronograma de obra e orçamento.',
+      'Projeto das proteções e do sistema de comando de segurança, com memorial descritivo.',
+      'Laudo de conformidade após a implantação e a validação.',
+      'Responsável técnico identificado e ART.',
+    ],
+    faq: [
+      {
+        question: 'A NR-12 vale para máquina antiga?',
+        answer:
+          'Sim. A NR-12 se aplica às máquinas e equipamentos em uso, novos ou usados, e não há isenção por ano de fabricação. O que muda é a forma de adequar, definida pela apreciação de riscos.',
+      },
+      {
+        question: 'Qual a diferença entre diagnóstico, apreciação de riscos e laudo?',
+        answer:
+          'O diagnóstico compara a máquina com os itens da norma. A apreciação de riscos identifica os perigos e define o nível de proteção necessário. O laudo de conformidade é emitido depois da implantação e atesta que as medidas foram instaladas e funcionam.',
+      },
+      {
+        question: 'O que são categoria e PL do sistema de segurança?',
+        answer:
+          'São formas de dizer quão confiável o circuito de segurança precisa ser. Quanto maior o risco, maior a categoria (ABNT NBR 14153) ou o nível de desempenho, o PL (ISO 13849-1). Na prática, isso define, por exemplo, se o circuito precisa de dois canais e de monitoramento de falhas.',
+      },
+      {
+        question: 'A TecMatch fabrica as proteções?',
+        answer:
+          'A TecMatch projeta, especifica e acompanha. A fabricação e a instalação podem ser feitas pela própria empresa ou por fornecedores parceiros, e a TecMatch valida o resultado antes de emitir o laudo.',
+      },
+      {
+        question: 'Quanto custa a adequação à NR-12?',
+        answer:
+          'Depende da quantidade e do tipo de máquinas e do que a apreciação de riscos apontar. Por isso não publicamos tabela de preços: solicite um orçamento, e a TecMatch retorna com escopo, prazo e valor.',
+      },
+    ],
+    relatedGuides: ['nr-12-adequacao-de-maquinas', 'art-e-trt-responsabilidade-tecnica'],
+    sources: [
+      'NR-12: Segurança no Trabalho em Máquinas e Equipamentos. Confira sempre a versão vigente.',
+      'ABNT NBR ISO 12100 (princípios gerais de projeto, apreciação e redução de riscos).',
+      'ABNT NBR 14153 e ISO 13849-1 (partes de sistemas de comando relacionadas à segurança).',
+      'ABNT NBR ISO 13857 (distâncias de segurança) e ABNT NBR ISO 14120 (proteções fixas e móveis); ISO 14119 (dispositivos de intertravamento).',
+    ],
+    whatsappTopic: 'adequação à NR-12 de máquinas',
   },
   {
     slug: 'projeto-mitigacao-ruido-vibracao',

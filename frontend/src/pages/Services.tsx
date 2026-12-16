@@ -1,4 +1,4 @@
-import { Activity, Flame, Gavel, Zap } from 'lucide-react';
+import { Activity, Cog, Flame, Gavel, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
@@ -15,6 +15,11 @@ const GROUPS: { segment: ServiceSegment; icon: typeof Zap; intro: string; more?:
     icon: Flame,
     intro: 'Segurança em silos, armazéns, moinhos e fábricas de ração: poeira combustível, máquinas, espaços confinados e altura.',
     more: { to: '/agroindustria', label: 'Ver soluções para o agro' },
+  },
+  {
+    segment: 'maquinas',
+    icon: Cog,
+    intro: 'Adequação à NR-12 para qualquer indústria: apreciação de riscos, projeto de proteções e sistemas de segurança, e laudo.',
   },
   {
     segment: 'eletrica',

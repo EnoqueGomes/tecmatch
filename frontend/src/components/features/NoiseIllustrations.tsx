@@ -9,7 +9,7 @@ const CSS = `
 .tm-il .n1{fill:#B3261E}.tm-il .n2{fill:#E0662A}.tm-il .n3{fill:#F0A92B}.tm-il .n4{fill:#F6D58A}.tm-il .n5{fill:#5E8F82}
 `;
 
-function Styles() {
+export function Styles() {
   return <style>{CSS}</style>;
 }
 
