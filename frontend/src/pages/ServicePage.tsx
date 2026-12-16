@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { NoiseHeroScene, NoiseMapFigure, NoiseSolutionsGallery } from '@/components/features/NoiseIllustrations';
+import { CommissioningGallery, CommissioningHeroScene, CommissioningRoadmap } from '@/components/features/CommissioningIllustrations';
 import { Nr12HeroScene, Nr12Roadmap, Nr12SolutionsGallery } from '@/components/features/Nr12Illustrations';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
@@ -73,6 +74,14 @@ export function ServicePage() {
           <NoiseHeroScene />
           <NoiseSolutionsGallery />
           <NoiseMapFigure />
+        </>
+      )}
+
+      {service.visuals === 'comissionamento' && (
+        <>
+          <CommissioningHeroScene />
+          <CommissioningGallery />
+          <CommissioningRoadmap />
         </>
       )}
 

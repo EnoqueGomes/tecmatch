@@ -1,4 +1,4 @@
-import { Activity, Cog, Flame, Gavel, Zap } from 'lucide-react';
+import { Activity, ClipboardCheck, Cog, Flame, Gavel, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
@@ -30,6 +30,11 @@ const GROUPS: { segment: ServiceSegment; icon: typeof Zap; intro: string; more?:
     segment: 'acustica',
     icon: Activity,
     intro: 'Ruído ambiental, desempenho acústico de edificações, simulação, vibração, medições especiais e projetos de mitigação.',
+  },
+  {
+    segment: 'comissionamento',
+    icon: ClipboardCheck,
+    intro: 'Inspeção, testes e entrega técnica de obras, instalações e equipamentos antes de entrarem em operação.',
   },
 ];
 

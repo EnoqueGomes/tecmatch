@@ -7,7 +7,7 @@
 // pede outra especialidade, a TecMatch envolve profissionais da rede (com registro
 // conferido). Não publique preços: use o pedido de orçamento.
 
-export type ServiceSegment = 'agro' | 'maquinas' | 'eletrica' | 'acustica';
+export type ServiceSegment = 'agro' | 'maquinas' | 'eletrica' | 'acustica' | 'comissionamento';
 
 // Segmentos: nome e página "mãe" usada na trilha de navegação (breadcrumb).
 export const SEGMENTS: Record<ServiceSegment, { label: string; path: string; parentLabel: string }> = {
@@ -15,6 +15,7 @@ export const SEGMENTS: Record<ServiceSegment, { label: string; path: string; par
   maquinas: { label: 'Segurança de máquinas (NR-12)', path: '/servicos', parentLabel: 'Serviços' },
   eletrica: { label: 'Engenharia elétrica', path: '/servicos', parentLabel: 'Serviços' },
   acustica: { label: 'Acústica e vibração', path: '/servicos', parentLabel: 'Serviços' },
+  comissionamento: { label: 'Comissionamento', path: '/servicos', parentLabel: 'Serviços' },
 };
 
 export interface ServicePage {
@@ -36,7 +37,7 @@ export interface ServicePage {
   // Aviso de transparência sobre o que é feito com parceiros (opcional).
   partnerNote?: string;
   // Conjunto de ilustrações exibido na página (opcional).
-  visuals?: 'ruido-vibracao' | 'nr-12';
+  visuals?: 'ruido-vibracao' | 'nr-12' | 'comissionamento';
   // Link para uma página de serviço irmã, mostrado logo após a introdução (opcional).
   seeAlso?: { slug: string; text: string; label: string };
 }
@@ -743,6 +744,113 @@ export const SERVICES: ServicePage[] = [
       'ISO 9613-2 (atenuação do som na propagação ao ar livre).',
     ],
     whatsappTopic: 'projeto de mitigação de ruído e vibração',
+  },
+  {
+    slug: 'comissionamento-obras-equipamentos-instalacoes',
+    segment: 'comissionamento',
+    visuals: 'comissionamento',
+    title: 'Comissionamento de obras, equipamentos e instalações',
+    heading: 'Comissionamento de obras, equipamentos e instalações',
+    description:
+      'Inspeção de montagem, testes a frio e a quente, acompanhamento de testes de aceitação e entrega técnica de instalações elétricas, hidráulicas, de climatização, de incêndio e de equipamentos industriais, com relatório e ART.',
+    intro: [
+      'Comissionar é provar, com inspeções, testes e medições registrados, que cada sistema foi instalado como projetado e funciona como o dono precisa, antes de ser recebido e entrar em operação. É a diferença entre “a obra terminou” e “a obra funciona”.',
+      'A TecMatch planeja e conduz o comissionamento de edificações, ampliações industriais e equipamentos novos ou reformados: define os critérios de aceite, acompanha a montagem, executa e testemunha os testes e entrega a documentação que comprova o resultado, com engenheiro habilitado e ART.',
+    ],
+    whenNeeded: [
+      'Entrega de obra predial, industrial ou de ampliação, antes do recebimento definitivo.',
+      'Compra ou reforma de máquinas, painéis, bombas, compressores, geradores ou sistemas de climatização.',
+      'Partida de uma nova linha, unidade ou utilidade, como subestação, central de ar comprimido ou sistema de incêndio.',
+      'Exigência de seguradora, financiador, matriz ou cliente para comprovar que os sistemas foram testados.',
+      'Falhas repetidas depois da entrega, que indicam montagem ou ajuste fora do projeto.',
+    ],
+    catalog: [
+      {
+        group: 'Planejamento',
+        items: [
+          { name: 'Levantamento dos requisitos do proprietário', note: 'o que cada sistema precisa entregar' },
+          { name: 'Plano de comissionamento', note: 'escopo, responsáveis, cronograma e critérios de aceite' },
+          { name: 'Revisão de projeto com foco em teste, operação e manutenção' },
+          { name: 'Checklists e roteiros de teste por sistema' },
+        ],
+      },
+      {
+        group: 'Instalações prediais e industriais',
+        items: [
+          { name: 'Instalações elétricas de baixa e média tensão', note: 'verificação final conforme ABNT NBR 5410 e NBR 14039' },
+          { name: 'Quadros, painéis e geradores' },
+          { name: 'SPDA e aterramento', note: 'ABNT NBR 5419' },
+          { name: 'Hidráulica, bombas, gás e ar comprimido', note: 'estanqueidade, pressão e vazão' },
+          { name: 'Climatização e ventilação', note: 'vazões, temperaturas e balanceamento' },
+          { name: 'Combate a incêndio, alarmes e automação', note: 'testes funcionais e intertravamentos' },
+        ],
+      },
+      {
+        group: 'Equipamentos',
+        items: [
+          { name: 'Acompanhamento de teste de aceitação na fábrica (TAF)' },
+          { name: 'Teste de aceitação no local (TAC)' },
+          { name: 'Partida assistida e operação inicial' },
+          { name: 'Verificação de segurança na partida de máquinas', note: 'proteções e dispositivos da NR-12' },
+        ],
+      },
+      {
+        group: 'Entrega técnica',
+        items: [
+          { name: 'Relatório de comissionamento com evidências', note: 'com ART' },
+          { name: 'Lista de pendências e acompanhamento até o fechamento' },
+          { name: 'Conferência de desenhos como construído (as built) e data book' },
+          { name: 'Treinamento das equipes de operação e manutenção' },
+          { name: 'Reavaliação no período de garantia' },
+        ],
+      },
+    ],
+    partnerNote:
+      'Quando um sistema exige especialidade fora da equipe, como climatização de grande porte ou automação de processo, a TecMatch envolve profissionais da rede com registro conferido, sob a coordenação e a responsabilidade técnica definidas na proposta.',
+    includesHeading: 'O que você recebe',
+    includes: [
+      'Plano de comissionamento com critérios de aceite de cada sistema.',
+      'Checklists de montagem e roteiros de teste preenchidos, com fotos e medições.',
+      'Relatório de comissionamento com resultados, desvios encontrados e correções feitas.',
+      'Lista de pendências com responsáveis, acompanhada até o fechamento.',
+      'Conferência das plantas como construído, manuais e certificados do data book.',
+      'Responsável técnico identificado e ART.',
+    ],
+    faq: [
+      {
+        question: 'Comissionamento é a mesma coisa que vistoria de entrega?',
+        answer:
+          'Não. A vistoria olha acabamento e aparência no fim da obra. O comissionamento começa antes, acompanha a montagem e testa o funcionamento de cada sistema com medições, contra critérios definidos no início.',
+      },
+      {
+        question: 'Quando é melhor começar?',
+        answer:
+          'Quanto antes, melhor: idealmente ainda no projeto. Começar só no fim também funciona, mas os testes encontram problemas quando corrigir já custa mais.',
+      },
+      {
+        question: 'O que são testes a frio e a quente?',
+        answer:
+          'Testes a frio são feitos com o sistema desligado ou sem carga, como isolação, continuidade, aperto e estanqueidade. Testes a quente são feitos com o sistema funcionando, medindo pressão, vazão, corrente, temperatura e respostas de alarmes e intertravamentos.',
+      },
+      {
+        question: 'A TecMatch comissiona equipamentos que ela não instalou?',
+        answer:
+          'Sim, e é o mais comum. O comissionamento funciona melhor quando quem testa não é quem instalou: a TecMatch atua como agente independente do proprietário diante da construtora e dos fornecedores.',
+      },
+      {
+        question: 'Quanto custa o comissionamento?',
+        answer:
+          'Depende da quantidade e da complexidade dos sistemas e da fase em que o trabalho começa. Por isso não publicamos tabela de preços: solicite um orçamento, e a TecMatch retorna com escopo, prazo e valor.',
+      },
+    ],
+    relatedGuides: ['art-e-trt-responsabilidade-tecnica', 'pmoc-plano-manutencao-ar-condicionado'],
+    sources: [
+      'ASHRAE Guideline 0 e ASHRAE/ANSI Standard 202 (processo de comissionamento).',
+      'ABNT NBR 5410, seção de verificação final (instalações elétricas de baixa tensão), e ABNT NBR 14039 (média tensão).',
+      'ABNT NBR 5419 (proteção contra descargas atmosféricas) e ABNT NBR 16401 (instalações de ar-condicionado).',
+      'NR-10 e NR-12, nos testes e na partida de instalações elétricas e máquinas.',
+    ],
+    whatsappTopic: 'comissionamento de obras e equipamentos',
   },
 ];
 
