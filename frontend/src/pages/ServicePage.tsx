@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { NoiseHeroScene, NoiseMapFigure, NoiseSolutionsGallery } from '@/components/features/NoiseIllustrations';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
 import { ServiceAreas } from '@/components/ui/ServiceAreas';
@@ -53,6 +54,14 @@ export function ServicePage() {
           <Button variant="secondary">Falar no WhatsApp</Button>
         </a>
       </div>
+
+      {service.visuals === 'ruido-vibracao' && (
+        <>
+          <NoiseHeroScene />
+          <NoiseSolutionsGallery />
+          <NoiseMapFigure />
+        </>
+      )}
 
       {service.catalog && (
         <section className="mt-12">

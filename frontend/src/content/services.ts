@@ -34,6 +34,8 @@ export interface ServicePage {
   catalog?: { group: string; items: { name: string; note?: string }[] }[];
   // Aviso de transparência sobre o que é feito com parceiros (opcional).
   partnerNote?: string;
+  // Conjunto de ilustrações exibido na página (opcional).
+  visuals?: 'ruido-vibracao';
 }
 
 export const SERVICES: ServicePage[] = [
@@ -523,6 +525,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: 'projeto-mitigacao-ruido-vibracao',
     segment: 'acustica',
+    visuals: 'ruido-vibracao',
     title: 'Projeto de mitigação de ruído e vibração',
     heading: 'Projetos de mitigação de ruído e vibração: medição, simulação e projeto executivo',
     description:
