@@ -47,6 +47,18 @@ export function ServicePage() {
         </p>
       ))}
 
+      {service.seeAlso && (
+        <p className="mt-5 rounded border-2 border-signal/40 bg-signal/5 p-4 text-ink/80">
+          {service.seeAlso.text}{' '}
+          <Link
+            to={`/servicos/${service.seeAlso.slug}`}
+            className="font-semibold text-ink underline underline-offset-4 hover:text-signal-dark"
+          >
+            {service.seeAlso.label} →
+          </Link>
+        </p>
+      )}
+
       <div className="mt-8 flex flex-wrap gap-3">
         <Link to={`/orcamento?servico=${service.slug}`}>
           <Button>Solicitar orçamento</Button>

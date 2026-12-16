@@ -37,6 +37,8 @@ export interface ServicePage {
   partnerNote?: string;
   // Conjunto de ilustrações exibido na página (opcional).
   visuals?: 'ruido-vibracao' | 'nr-12';
+  // Link para uma página de serviço irmã, mostrado logo após a introdução (opcional).
+  seeAlso?: { slug: string; text: string; label: string };
 }
 
 export const SERVICES: ServicePage[] = [
@@ -104,6 +106,11 @@ export const SERVICES: ServicePage[] = [
   {
     slug: 'adequacao-nr-12-maquinas-graos',
     segment: 'agro',
+    seeAlso: {
+      slug: 'seguranca-de-maquinas-nr-12',
+      text: 'Tem máquinas fora da unidade de grãos, como na indústria, na oficina ou na fábrica de ração?',
+      label: 'Veja a adequação à NR-12 para qualquer indústria',
+    },
     title: 'Adequação à NR-12 de máquinas em unidades de grãos',
     heading: 'Adequação à NR-12 de elevadores, transportadores e máquinas de grãos',
     description:
@@ -527,6 +534,11 @@ export const SERVICES: ServicePage[] = [
     slug: 'seguranca-de-maquinas-nr-12',
     segment: 'maquinas',
     visuals: 'nr-12',
+    seeAlso: {
+      slug: 'adequacao-nr-12-maquinas-graos',
+      text: 'Sua empresa tem silos, secadores, elevadores de canecas, redlers ou roscas?',
+      label: 'Veja a adequação à NR-12 em unidades de grãos',
+    },
     title: 'Adequação à NR-12: segurança de máquinas e equipamentos',
     heading: 'Adequação à NR-12: apreciação de riscos, projeto de segurança e laudo de máquinas',
     description:
