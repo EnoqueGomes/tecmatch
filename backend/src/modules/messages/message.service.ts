@@ -1,7 +1,7 @@
-import { Prisma } from '@prisma/client';
+import { Prisma, ProposalStatus } from '@prisma/client';
 import { prisma } from '../../config/database';
 import { AppError } from '../../utils/AppError';
-import { toUserSummary } from '../users/user.mapper';
+import { stripContacts, toUserSummary } from '../users/user.mapper';
 import type { SendMessageInput } from './message.schema';
 
 const INCLUDE = { sender: true } satisfies Prisma.MessageInclude;
@@ -30,14 +30,41 @@ async function assertParticipant(serviceRequestId: string, userId: string) {
   }
 }
 
+// Até o cliente aceitar uma proposta, ninguém vê o nome dos outros na conversa
+// ("Cliente", "Profissional 1"...) e e-mails, telefones e links ficam ocultos.
+// Depois do aceite, cliente e profissional aceito se veem por nome e trocam contato;
+// os demais profissionais continuam anônimos.
 export async function list(serviceRequestId: string, userId: string) {
   await assertParticipant(serviceRequestId, userId);
-  const messages = await prisma.message.findMany({
-    where: { serviceRequestId },
-    include: INCLUDE,
-    orderBy: { createdAt: 'asc' },
+  const [request, proposals, messages] = await Promise.all([
+    prisma.serviceRequest.findUniqueOrThrow({ where: { id: serviceRequestId }, select: { clientId: true } }),
+    prisma.proposal.findMany({
+      where: { serviceRequestId },
+      select: { professionalId: true, status: true },
+      orderBy: { createdAt: 'asc' },
+    }),
+    prisma.message.findMany({ where: { serviceRequestId }, include: INCLUDE, orderBy: { createdAt: 'asc' } }),
+  ]);
+
+  const acceptedId = proposals.find((p) => p.status === ProposalStatus.ACCEPTED)?.professionalId;
+  const position = new Map(proposals.map((p, index) => [p.professionalId, index + 1]));
+  const isAcceptedPair = (a: string, b: string) =>
+    Boolean(acceptedId) &&
+    ((a === request.clientId && b === acceptedId) || (a === acceptedId && b === request.clientId));
+
+  return messages.map((message) => {
+    const serialized = serialize(message);
+    const sender = message.senderId;
+    if (sender === userId) return serialized;
+
+    const revealed = isAcceptedPair(userId, sender);
+    const label = sender === request.clientId ? 'Cliente' : `Profissional ${position.get(sender) ?? ''}`.trim();
+    return {
+      ...serialized,
+      content: revealed ? serialized.content : (stripContacts(serialized.content) ?? ''),
+      sender: revealed ? serialized.sender : { ...serialized.sender, name: label, avatarUrl: null },
+    };
   });
-  return messages.map(serialize);
 }
 
 export async function send(serviceRequestId: string, senderId: string, input: SendMessageInput) {

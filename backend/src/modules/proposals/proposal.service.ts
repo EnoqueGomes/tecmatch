@@ -1,7 +1,7 @@
 import { Prisma, ProposalStatus, RequestStatus } from '@prisma/client';
 import { prisma } from '../../config/database';
 import { AppError } from '../../utils/AppError';
-import { toUserSummary } from '../users/user.mapper';
+import { stripContacts, toUserSummary } from '../users/user.mapper';
 import type { CreateProposalInput, UpdateProposalInput } from './proposal.schema';
 
 const INCLUDE = {
@@ -46,6 +46,37 @@ export async function create(
   }
 }
 
+// Visão do cliente: até aceitar uma proposta, o profissional aparece como
+// "Profissional 1 · <especialidade>" e o texto da proposta vem sem contatos.
+// Depois do aceite, a proposta aceita mostra o nome; as outras seguem anônimas.
+const INCLUDE_FOR_CLIENT = {
+  professional: {
+    include: { professionalProfile: { include: { categories: { include: { category: true } } } } },
+  },
+  serviceRequest: { select: { id: true, clientId: true, status: true, title: true } },
+} satisfies Prisma.ProposalInclude;
+
+type ProposalForClient = Prisma.ProposalGetPayload<{ include: typeof INCLUDE_FOR_CLIENT }>;
+
+function serializeForClient(proposal: ProposalForClient, position: number) {
+  const { professional, serviceRequest, ...rest } = proposal;
+  const summary = toUserSummary(professional);
+  if (proposal.status === ProposalStatus.ACCEPTED) {
+    return { ...rest, professional: summary, serviceRequest };
+  }
+  const specialty = professional.professionalProfile?.categories[0]?.category.name;
+  return {
+    ...rest,
+    message: stripContacts(rest.message) ?? '',
+    professional: {
+      ...summary,
+      name: specialty ? `Profissional ${position} · ${specialty}` : `Profissional ${position}`,
+      avatarUrl: null,
+    },
+    serviceRequest,
+  };
+}
+
 export async function listForRequest(serviceRequestId: string, requesterId: string) {
   const request = await prisma.serviceRequest.findUnique({ where: { id: serviceRequestId } });
   if (!request) {
@@ -57,10 +88,10 @@ export async function listForRequest(serviceRequestId: string, requesterId: stri
 
   const proposals = await prisma.proposal.findMany({
     where: { serviceRequestId },
-    include: INCLUDE,
+    include: INCLUDE_FOR_CLIENT,
     orderBy: { createdAt: 'asc' },
   });
-  return proposals.map(serialize);
+  return proposals.map((proposal, index) => serializeForClient(proposal, index + 1));
 }
 
 export async function listMine(professionalId: string) {

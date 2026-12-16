@@ -162,6 +162,12 @@ export function ServiceRequestDetail() {
           <h2 className="font-display text-xl font-semibold text-ink">
             Propostas recebidas {proposals ? `(${proposals.length})` : ''}
           </h2>
+          {request.status === 'OPEN' && (
+            <p className="mt-2 text-sm text-ink/60">
+              Para proteger a rede, o nome do profissional aparece quando você aceita a proposta. Até lá, compare
+              especialidade, cidade, preço, prazo e a descrição do que será feito.
+            </p>
+          )}
           <div className="mt-4 flex flex-col gap-4">
             {proposals?.length ? (
               proposals.map((proposal) => (
@@ -230,6 +236,7 @@ export function ServiceRequestDetail() {
           currentUserId={user.id}
           onSend={(content) => messageMutation.mutate(content)}
           isSending={messageMutation.isPending}
+          isAnonymous={request.status === 'OPEN'}
         />
       )}
     </div>
@@ -338,11 +345,13 @@ function MessageThread({
   currentUserId,
   onSend,
   isSending,
+  isAnonymous,
 }: {
   messages: Message[];
   currentUserId: string;
   onSend: (content: string) => void;
   isSending: boolean;
+  isAnonymous: boolean;
 }) {
   const [content, setContent] = useState('');
 
@@ -356,6 +365,12 @@ function MessageThread({
   return (
     <section className="mt-12">
       <h2 className="font-display text-xl font-semibold text-ink">Conversa</h2>
+      {isAnonymous && (
+        <p className="mt-2 text-sm text-ink/60">
+          Até uma proposta ser aceita, nomes, e-mails, telefones e links ficam ocultos para os outros participantes.
+          Combine tudo por aqui.
+        </p>
+      )}
       <div className="mt-4 flex max-h-96 flex-col gap-3 overflow-y-auto rounded border-2 border-ink/10 bg-white p-4">
         {messages.length === 0 && <p className="text-sm text-ink/40">Nenhuma mensagem ainda.</p>}
         {messages.map((message) => {

@@ -1,6 +1,7 @@
-import { Prisma, RequestStatus } from '@prisma/client';
+import { Prisma, ProposalStatus, RequestStatus } from '@prisma/client';
 import { prisma } from '../../config/database';
 import { AppError } from '../../utils/AppError';
+import { stripContacts } from '../users/user.mapper';
 import type { JwtPayload } from '../../utils/jwt';
 import type {
   CreateServiceRequestInput,
@@ -12,15 +13,25 @@ const INCLUDE = {
   client: true,
   category: true,
   _count: { select: { proposals: true } },
+  proposals: { where: { status: ProposalStatus.ACCEPTED }, select: { professionalId: true } },
 } satisfies Prisma.ServiceRequestInclude;
 
 type RequestWithRelations = Prisma.ServiceRequestGetPayload<{ include: typeof INCLUDE }>;
 
-function serialize(request: RequestWithRelations) {
-  const { client, _count, ...rest } = request;
+// O nome do cliente e os contatos na descrição só aparecem para o próprio cliente,
+// o administrador e o profissional com proposta aceita. Os demais profissionais
+// veem "Cliente TecMatch" e a cidade, o que basta para decidir se fazem proposta.
+function serialize(request: RequestWithRelations, viewer?: JwtPayload) {
+  const { client, _count, proposals, ...rest } = request;
+  const revealed =
+    !viewer ||
+    viewer.role === 'ADMIN' ||
+    viewer.sub === client.id ||
+    proposals.some((proposal) => proposal.professionalId === viewer.sub);
   return {
     ...rest,
-    client: { id: client.id, name: client.name, city: client.city, state: client.state },
+    description: revealed ? rest.description : stripContacts(rest.description),
+    client: { id: client.id, name: revealed ? client.name : 'Cliente TecMatch', city: client.city, state: client.state },
     proposalCount: _count.proposals,
   };
 }
@@ -61,15 +72,15 @@ export async function list(requester: JwtPayload, query: ListServiceRequestsQuer
     prisma.serviceRequest.count({ where }),
   ]);
 
-  return { items: items.map(serialize), total, page, pageSize };
+  return { items: items.map((item) => serialize(item, requester)), total, page, pageSize };
 }
 
-export async function getById(id: string) {
+export async function getById(id: string, viewer: JwtPayload) {
   const request = await prisma.serviceRequest.findUnique({ where: { id }, include: INCLUDE });
   if (!request) {
     throw AppError.notFound('Pedido de serviço não encontrado');
   }
-  return serialize(request);
+  return serialize(request, viewer);
 }
 
 const ALLOWED_TRANSITIONS: Record<RequestStatus, RequestStatus[]> = {

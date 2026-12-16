@@ -16,7 +16,7 @@ export async function listController(req: Request, res: Response) {
 }
 
 export async function getByIdController(req: Request, res: Response) {
-  const request = await serviceRequestService.getById(req.params.id);
+  const request = await serviceRequestService.getById(req.params.id, req.user!);
   res.status(200).json(request);
 }
 
