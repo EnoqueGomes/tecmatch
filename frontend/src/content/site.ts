@@ -7,7 +7,7 @@
 export const SITE_URL = 'https://www.tecmatch.com.br';
 
 // Data da última mudança relevante de conteúdo (usada no sitemap).
-export const LAST_UPDATE = '2026-12-11';
+export const LAST_UPDATE = '2026-12-16';
 
 export const COMPANY = {
   brand: 'TecMatch',

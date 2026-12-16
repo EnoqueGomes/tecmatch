@@ -24,7 +24,7 @@ const GROUPS: { segment: ServiceSegment; icon: typeof Zap; intro: string; more?:
   {
     segment: 'acustica',
     icon: Activity,
-    intro: 'Ruído ambiental, desempenho acústico de edificações, simulação, vibração e medições especiais.',
+    intro: 'Ruído ambiental, desempenho acústico de edificações, simulação, vibração, medições especiais e projetos de mitigação.',
   },
 ];
 

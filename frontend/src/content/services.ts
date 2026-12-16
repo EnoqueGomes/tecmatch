@@ -520,6 +520,110 @@ export const SERVICES: ServicePage[] = [
     ],
     whatsappTopic: 'estudo de acústica e vibração',
   },
+  {
+    slug: 'projeto-mitigacao-ruido-vibracao',
+    segment: 'acustica',
+    title: 'Projeto de mitigação de ruído e vibração',
+    heading: 'Projetos de mitigação de ruído e vibração: medição, simulação e projeto executivo',
+    description:
+      'Enclausuramentos acústicos, barreiras, silenciadores e sistemas antivibratórios para máquinas e instalações, com medição, simulação ISO 9613-2, projeto executivo e ART.',
+    intro: [
+      'Um projeto de mitigação identifica de onde vem o ruído ou a vibração, por onde se propaga e quem é afetado. Com esses dados, a TecMatch dimensiona a intervenção que atinge o limite exigido com o menor custo e sem atrapalhar a operação.',
+      'Sem projeto, é comum instalar barreira no lugar errado, enclausurar um equipamento que depois superaquece ou comprar coxins que não isolam a frequência do problema. Medir e simular antes de executar evita retrabalho.',
+    ],
+    whenNeeded: [
+      'Vizinhos reclamam do ruído de equipamentos que funcionam à noite ou de uma unidade que ficou cercada pela cidade.',
+      'O órgão ambiental exige controle de ruído na licença, na renovação ou em notificação.',
+      'O laudo ocupacional aponta ruído acima do nível de ação e a empresa precisa priorizar a proteção coletiva antes do protetor auricular.',
+      'Máquinas transmitem vibração à estrutura, causando trincas, desconforto em pavimentos ou desgaste prematuro.',
+      'Um novo equipamento ou ampliação (chiller, gerador, torre de resfriamento, ventilador de aeração) precisa ter o impacto previsto antes da instalação.',
+      'O empreendimento fica perto de receptores sensíveis, como hospitais, escolas e residências.',
+    ],
+    catalog: [
+      {
+        group: 'Soluções de controle de ruído',
+        items: [
+          { name: 'Enclausuramentos acústicos', note: 'com ventilação, troca térmica e acessos para manutenção' },
+          { name: 'Barreiras acústicas', note: 'altura e extensão definidas por simulação' },
+          { name: 'Silenciadores', note: 'exaustão de geradores, tomadas de ar, dutos de exaustores e aeração' },
+          { name: 'Isolamento e tratamento acústico de salas de máquinas e casas de geradores' },
+        ],
+      },
+      {
+        group: 'Soluções de controle de vibração',
+        items: [
+          { name: 'Coxins elastoméricos e molas', note: 'dimensionados pela frequência de operação' },
+          { name: 'Bases de inércia e lajes flutuantes' },
+          { name: 'Juntas flexíveis em tubulações e dutos' },
+        ],
+      },
+      {
+        group: 'Medições e simulação',
+        items: [
+          { name: 'Ruído ambiental e em ambientes internos', note: 'ABNT NBR 10151 e NBR 10152' },
+          { name: 'Ruído ocupacional e dosimetria', note: 'NR-15 Anexo 1 e NHO-01 da Fundacentro' },
+          { name: 'Vibração ocupacional de mãos e braços e de corpo inteiro', note: 'NR-15 Anexo 8, NHO-09 e NHO-10' },
+          { name: 'Análise espectral para dimensionar a solução', note: 'bandas de oitava e 1/3 de oitava' },
+          { name: 'Modelo 3D de propagação sonora e mapas de ruído', note: 'ISO 9613-2' },
+        ],
+      },
+      {
+        group: 'Equipamentos atendidos',
+        items: [
+          { name: 'Chillers, torres de resfriamento, ar-condicionado e bombas' },
+          { name: 'Geradores, compressores, exaustores e ventiladores' },
+          { name: 'Secadores de grãos, ventiladores de aeração de silos, elevadores de canecas, moinhos e peneiras' },
+        ],
+      },
+    ],
+    partnerNote:
+      'Nos projetos que pedem fabricação ou ensaios muito especializados, a TecMatch trabalha com fornecedores e especialistas parceiros, sob sua coordenação técnica e com ART.',
+    includesHeading: 'O que você recebe',
+    includes: [
+      'Caracterização das fontes, do entorno e dos receptores, com o critério a atender.',
+      'Relatório de medições com pontos, níveis e espectros de frequência.',
+      'Modelo de propagação sonora e comparação de alternativas antes de investir.',
+      'Projeto executivo em DWG ou BIM, com detalhes construtivos, especificações e memorial.',
+      'Orientações para implantação e manutenção, e medição de validação após a execução, quando contratada.',
+      'Responsável técnico identificado e ART.',
+    ],
+    faq: [
+      {
+        question: 'Qual a diferença entre um laudo de ruído e um projeto de mitigação?',
+        answer:
+          'O laudo mede e compara o resultado com o limite da norma. O projeto de mitigação vai além: usa essas medições para escolher, dimensionar e detalhar a solução (barreira, enclausuramento, silenciador ou isolador) que leva o nível abaixo do limite.',
+      },
+      {
+        question: 'Por que simular antes de executar?',
+        answer:
+          'A simulação mostra quanto cada alternativa reduz no receptor antes de qualquer gasto com obra. Assim dá para comparar uma barreira com um enclausuramento, por exemplo, e escolher a de melhor custo-benefício.',
+      },
+      {
+        question: 'Enclausurar o equipamento não atrapalha a operação?',
+        answer:
+          'Só se o enclausuramento for mal projetado. O projeto considera ventilação, temperatura, acesso para manutenção e segurança da máquina desde o início.',
+      },
+      {
+        question: 'O projeto serve para ruído ocupacional também?',
+        answer:
+          'Sim. Quando a exposição dos trabalhadores passa do nível de ação, as medidas de proteção coletiva, como enclausuramentos e tratamento acústico, devem vir antes do protetor auricular. O projeto define essas medidas com base nas medições.',
+      },
+      {
+        question: 'Quanto custa um projeto de mitigação?',
+        answer:
+          'Depende do número de fontes, da meta de redução, da necessidade de simulação e do acompanhamento da obra. Por isso não publicamos tabela de preços: solicite um orçamento, e a TecMatch retorna com escopo, prazo e valor.',
+      },
+    ],
+    relatedGuides: ['art-e-trt-responsabilidade-tecnica'],
+    sources: [
+      'ABNT NBR 10151 (ruído em áreas habitadas) e NBR 10152 (níveis de ruído em ambientes internos).',
+      'Resolução CONAMA nº 01/1990 (emissão de ruídos de atividades industriais, comerciais e sociais).',
+      'NR-09 e NR-15, Anexos 1 (ruído) e 8 (vibração), do Ministério do Trabalho.',
+      'Fundacentro: NHO-01 (ruído), NHO-09 (vibração de corpo inteiro) e NHO-10 (vibração de mãos e braços).',
+      'ISO 9613-2 (atenuação do som na propagação ao ar livre).',
+    ],
+    whatsappTopic: 'projeto de mitigação de ruído e vibração',
+  },
 ];
 
 export const findService = (slug: string) => SERVICES.find((service) => service.slug === slug);
