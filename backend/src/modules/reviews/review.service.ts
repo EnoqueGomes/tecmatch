@@ -1,7 +1,7 @@
 import { Prisma, ProposalStatus, RequestStatus } from '@prisma/client';
 import { prisma } from '../../config/database';
 import { AppError } from '../../utils/AppError';
-import { toUserSummary } from '../users/user.mapper';
+import { stripContacts, toUserSummary } from '../users/user.mapper';
 import type { CreateReviewInput } from './review.schema';
 
 const INCLUDE = { reviewer: true, reviewee: true } satisfies Prisma.ReviewInclude;
@@ -64,11 +64,21 @@ export async function create(serviceRequestId: string, reviewerId: string, input
   return serialize(review);
 }
 
+// Lista pública (página de perfil): sem nome de cliente nem de profissional, e
+// sem contato no comentário.
 export async function listForUser(userId: string) {
   const reviews = await prisma.review.findMany({
     where: { revieweeId: userId },
     include: INCLUDE,
     orderBy: { createdAt: 'desc' },
   });
-  return reviews.map(serialize);
+  return reviews.map((review) => {
+    const serialized = serialize(review);
+    return {
+      ...serialized,
+      comment: stripContacts(serialized.comment),
+      reviewer: { ...serialized.reviewer, name: 'Cliente TecMatch', avatarUrl: null },
+      reviewee: { ...serialized.reviewee, name: 'Profissional da rede', avatarUrl: null },
+    };
+  });
 }

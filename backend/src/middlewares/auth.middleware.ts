@@ -27,3 +27,17 @@ export function requireRole(...roles: JwtPayload['role'][]) {
     next();
   };
 }
+
+// Lê o JWT quando ele vem, sem exigir login. Token ausente ou inválido segue como visitante.
+// Usado nas rotas públicas que mostram mais dados ao dono do perfil e ao administrador.
+export function optionalAuth(req: Request, _res: Response, next: NextFunction) {
+  const header = req.headers.authorization;
+  if (header?.startsWith('Bearer ')) {
+    try {
+      req.user = verifyToken(header.replace('Bearer ', ''));
+    } catch {
+      req.user = undefined;
+    }
+  }
+  next();
+}

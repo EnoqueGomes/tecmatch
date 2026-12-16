@@ -21,6 +21,11 @@ export const HOME_FAQ = [
       'Sim. Cada profissional informa o número do registro no conselho da sua profissão — Crea, para engenheiros, ou CRT, para técnicos industriais — e a equipe da TecMatch confere esse registro na consulta pública do conselho antes de liberar o selo de verificado no perfil.',
   },
   {
+    question: 'Por que o site não mostra o nome dos profissionais?',
+    answer:
+      'Para proteger a privacidade de quem faz parte da rede. O site mostra a especialidade, a região, as avaliações e se o registro no conselho foi conferido. Quando o serviço é contratado pela TecMatch, você sabe quem vai atender, e a TecMatch acompanha o trabalho até a entrega.',
+  },
+  {
     question: 'Quanto custa usar a TecMatch?',
     answer:
       'No marketplace, publicar o pedido e receber propostas é gratuito, e o cadastro de profissionais também. Para os serviços de engenharia da própria TecMatch (estudos, laudos e projetos), o orçamento depende do escopo e é feito sob consulta.',

@@ -91,6 +91,10 @@ export function ManagedService() {
         <ul className="mt-6 flex flex-col gap-3 text-ink/80">
           <li>• Um único fornecedor e um único ponto de contato, sem precisar comparar propostas de vários profissionais.</li>
           <li>• Acompanhamento da TecMatch durante todo o projeto, do início à entrega.</li>
+          <li>
+            • Profissional da rede perto da sua unidade: menos custo de deslocamento e hospedagem e visita técnica mais
+            rápida.
+          </li>
           <li>• Indicado para empresas que preferem terceirizar a gestão do serviço técnico, não só encontrar quem executa.</li>
         </ul>
       </section>

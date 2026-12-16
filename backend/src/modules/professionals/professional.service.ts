@@ -1,7 +1,8 @@
 import { Prisma, type ProfessionalProfile, type User } from '@prisma/client';
 import { prisma } from '../../config/database';
 import { AppError } from '../../utils/AppError';
-import { toUserSummary } from '../users/user.mapper';
+import type { JwtPayload } from '../../utils/jwt';
+import { stripContacts, toUserSummary } from '../users/user.mapper';
 import type { SearchProfessionalsQuery, UpsertProfileInput } from './professional.schema';
 
 type ProfileWithRelations = ProfessionalProfile & {
@@ -30,7 +31,31 @@ function toPublicProfessional(profile: ProfileWithRelations) {
   };
 }
 
-export async function search(query: SearchProfessionalsQuery) {
+// Versão para visitantes: sem nome, foto, número de registro nem contato na bio.
+// O site mostra a especialidade e a região; o nome é apresentado quando o serviço
+// é contratado pela plataforma. Assim a rede não fica exposta a contato direto.
+function toAnonymousProfessional(profile: ProfileWithRelations) {
+  const full = toPublicProfessional(profile);
+  const mainCategory = profile.categories[0]?.category.name ?? 'Profissional técnico';
+  return {
+    ...full,
+    name: `${profile.verified ? 'Profissional verificado' : 'Profissional da rede'} · ${mainCategory}`,
+    avatarUrl: null,
+    creaNumber: null,
+    bio: stripContacts(profile.bio),
+  };
+}
+
+// Dono do perfil e administrador veem os dados completos (o painel usa isso para editar).
+function canSeeFullProfile(profile: ProfileWithRelations, viewer?: JwtPayload) {
+  return Boolean(viewer && (viewer.role === 'ADMIN' || viewer.sub === profile.userId));
+}
+
+function present(profile: ProfileWithRelations, viewer?: JwtPayload) {
+  return canSeeFullProfile(profile, viewer) ? toPublicProfessional(profile) : toAnonymousProfessional(profile);
+}
+
+export async function search(query: SearchProfessionalsQuery, viewer?: JwtPayload) {
   const { category, city, state, page, pageSize } = query;
 
   const where: Prisma.ProfessionalProfileWhereInput = {
@@ -51,14 +76,14 @@ export async function search(query: SearchProfessionalsQuery) {
   ]);
 
   return {
-    items: items.map(toPublicProfessional),
+    items: items.map((item) => present(item, viewer)),
     total,
     page,
     pageSize,
   };
 }
 
-export async function getByUserId(userId: string) {
+export async function getByUserId(userId: string, viewer?: JwtPayload) {
   const profile = await prisma.professionalProfile.findUnique({
     where: { userId },
     include: { user: true, categories: { include: { category: true } } },
@@ -66,7 +91,7 @@ export async function getByUserId(userId: string) {
   if (!profile) {
     throw AppError.notFound('Profissional não encontrado');
   }
-  return toPublicProfessional(profile);
+  return present(profile, viewer);
 }
 
 export async function upsertProfile(userId: string, input: UpsertProfileInput) {
@@ -88,5 +113,5 @@ export async function upsertProfile(userId: string, input: UpsertProfileInput) {
     ]);
   }
 
-  return getByUserId(userId);
+  return getByUserId(userId, { sub: userId, role: 'PROFESSIONAL' } as JwtPayload);
 }

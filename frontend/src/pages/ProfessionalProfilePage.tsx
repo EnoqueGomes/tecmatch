@@ -54,8 +54,12 @@ export function ProfessionalProfilePage() {
             <h1 className="font-display text-3xl font-semibold text-ink">{professional.name}</h1>
             {professional.verified && <ShieldCheck size={22} className="text-moss" />}
           </div>
-          {professional.verified && professional.creaNumber && (
-            <p className="mt-1 font-mono text-sm text-moss">Registro {professional.creaNumber}</p>
+          {professional.verified && (
+            <p className="mt-1 text-sm text-moss">
+              {professional.creaNumber
+                ? `Registro ${professional.creaNumber}`
+                : 'Registro no conselho conferido pela TecMatch'}
+            </p>
           )}
           {(professional.city || professional.state) && (
             <div className="mt-2 flex items-center gap-1.5 text-ink/60">
@@ -85,6 +89,14 @@ export function ProfessionalProfilePage() {
       </div>
 
       {professional.bio && <p className="mt-8 max-w-2xl text-ink/80">{professional.bio}</p>}
+
+      <p className="mt-8 max-w-2xl rounded-2xl bg-white p-5 text-sm leading-relaxed text-ink/70">
+        Para proteger a rede, o nome e o contato do profissional são apresentados quando o serviço é contratado pela
+        TecMatch.{' '}
+        <Link to="/orcamento" className="font-semibold text-signal-dark hover:underline">
+          Pedir orçamento à TecMatch
+        </Link>
+      </p>
 
       <section className="mt-12">
         <h2 className="font-display text-xl font-semibold text-ink">Avaliações</h2>

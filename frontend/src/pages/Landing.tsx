@@ -14,6 +14,7 @@ import {
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AreaDrawing, HomeHeroScene } from '@/components/features/HomeIllustrations';
+import { RegionalNetwork } from '@/components/features/RegionalNetwork';
 import { Button } from '@/components/ui/Button';
 import { LinkedInCallout } from '@/components/ui/LinkedInCallout';
 import { VideoFacade } from '@/components/ui/VideoFacade';
@@ -387,6 +388,10 @@ export function Landing() {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-6 pb-16">
+        <RegionalNetwork />
+      </div>
 
       <section className="bg-ink py-20" aria-labelledby="agro-title">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-5">

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAuth, requireRole } from '../../middlewares/auth.middleware';
+import { optionalAuth, requireAuth, requireRole } from '../../middlewares/auth.middleware';
 import { validate } from '../../middlewares/validate.middleware';
 import { asyncHandler } from '../../utils/asyncHandler';
 import {
@@ -11,7 +11,7 @@ import { searchProfessionalsSchema, upsertProfileSchema } from './professional.s
 
 const router = Router();
 
-router.get('/', validate(searchProfessionalsSchema, 'query'), asyncHandler(searchController));
+router.get('/', optionalAuth, validate(searchProfessionalsSchema, 'query'), asyncHandler(searchController));
 router.post(
   '/profile',
   requireAuth,
@@ -19,6 +19,6 @@ router.post(
   validate(upsertProfileSchema),
   asyncHandler(upsertProfileController),
 );
-router.get('/:id', asyncHandler(getByIdController));
+router.get('/:id', optionalAuth, asyncHandler(getByIdController));
 
 export default router;

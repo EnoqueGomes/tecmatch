@@ -13,6 +13,7 @@ const router = Router();
 
 router.patch('/me', requireAuth, validate(updateMeSchema), asyncHandler(updateMeController));
 router.get('/:id/reviews', asyncHandler(userReviewsController));
-router.get('/:id', asyncHandler(getUserController));
+// Nome e cidade de outro usuário só para quem está logado (não fica aberto na internet).
+router.get('/:id', requireAuth, asyncHandler(getUserController));
 
 export default router;
