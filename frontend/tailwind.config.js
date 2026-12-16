@@ -23,7 +23,7 @@ export default {
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
       borderRadius: {
-        DEFAULT: '4px',
+        DEFAULT: '12px',
       },
     },
   },
